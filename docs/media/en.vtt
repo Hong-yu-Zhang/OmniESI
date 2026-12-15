@@ -3,11 +3,11 @@ WEBVTT
 00:00:01.000 --> 00:00:05.554
 OmniESI looks at an enzyme and its substrate as a pair.
 
-00:00:07.150 --> 00:00:10.925
-Here, a small molecule sits in the fold of an enzyme
+00:00:07.150 --> 00:00:10.990
+Seven benchmarks cover kinetics, substrate pairing,
 
-00:00:10.925 --> 00:00:13.064
-called adenylate kinase.
+00:00:10.990 --> 00:00:13.795
+active sites, and mutational effects.
 
 00:00:15.650 --> 00:00:18.035
 The model starts with two inputs.
@@ -15,53 +15,62 @@ The model starts with two inputs.
 00:00:18.035 --> 00:00:22.203
 A sequence for the enzyme, and a graph for the substrate.
 
-00:00:25.650 --> 00:00:28.545
-Each partner puts the other in context.
+00:00:25.650 --> 00:00:27.235
+On the standard test split,
 
-00:00:28.545 --> 00:00:33.407
-Change the substrate, and the model sees the same enzyme differently.
+00:00:27.235 --> 00:00:32.540
+OmniESI outscored CatPred on all three kinetic parameters.
 
-00:00:36.650 --> 00:00:40.450
-In the second stage, the model combines the two views.
+00:00:32.540 --> 00:00:35.443
+The largest gain was in turnover rate.
 
-00:00:40.450 --> 00:00:43.788
-It then weighs individual residues in the enzyme
+00:00:36.650 --> 00:00:39.545
+As sequence similarity falls, the results vary.
 
-00:00:43.788 --> 00:00:45.993
-and atoms in the substrate.
+00:00:39.545 --> 00:00:44.420
+For the inhibition constant, OmniESI leads at all five cutoffs.
 
-00:00:48.650 --> 00:00:53.287
-In these two examples, the green highlights trace the model’s attention.
+00:00:44.420 --> 00:00:47.509
+At 40%, CatPred leads on turnover.
 
-00:00:56.650 --> 00:00:59.395
-First, amide hydrolysis.
-
-00:00:59.395 --> 00:01:02.650
-Attention gathers around the amide bond
-
-00:01:02.650 --> 00:01:05.553
-and extends to the water molecule above it.
-
-00:01:09.150 --> 00:01:13.875
-In glycosylation, the pattern spreads across two sugar rings.
-
-00:01:13.875 --> 00:01:18.270
-The strongest highlights fall on the outer hydroxyl groups.
-
-00:01:21.650 --> 00:01:26.165
-These plots show how the model groups enzyme and substrate pairs.
-
-00:01:26.165 --> 00:01:30.338
-With both stages, the two colors separate more clearly.
-
-00:01:33.150 --> 00:01:36.620
+00:00:48.650 --> 00:00:52.120
 On the pairing test, with over 13,000 pairs,
 
-00:01:36.620 --> 00:01:41.562
+00:00:52.120 --> 00:00:57.062
 OmniESI correctly classified nearly 95%.
 
-00:01:44.150 --> 00:01:46.620
+00:00:59.650 --> 00:01:02.120
 For active sites, the model reached
 
-00:01:46.620 --> 00:01:49.818
+00:01:02.120 --> 00:01:05.318
 an F1 score of 0.827.
+
+00:01:08.150 --> 00:01:12.455
+The single-point mutation test balances fitness gains and losses.
+
+00:01:12.455 --> 00:01:14.925
+The area under the precision–recall curve
+
+00:01:14.925 --> 00:01:19.607
+rose from 0.594 to 0.928.
+
+00:01:20.650 --> 00:01:22.845
+The model works in two stages.
+
+00:01:22.845 --> 00:01:26.230
+Each partner shapes how the other is represented.
+
+00:01:26.230 --> 00:01:28.475
+The two views then come together
+
+00:01:28.475 --> 00:01:32.082
+to focus attention on individual residues and atoms.
+
+00:01:33.150 --> 00:01:37.665
+These plots show how the model groups enzyme and substrate pairs.
+
+00:01:37.665 --> 00:01:41.838
+With both stages, the two colors separate more clearly.
+
+00:01:44.650 --> 00:01:49.287
+In these two examples, the green highlights trace the model’s attention.

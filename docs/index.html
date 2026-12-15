@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OmniESI — Enzyme–substrate interaction prediction</title>
-  <meta name="description" content="Two 3D case studies, a short film and benchmark results for OmniESI, a model of enzyme–substrate interactions.">
+  <meta name="description" content="Compare OmniESI with published baselines across enzyme kinetics, substrate pairing, active sites and mutational effects.">
   <meta name="theme-color" content="#090b16">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OmniESI — Enzyme–substrate interaction prediction">
   <meta property="og:description" content="A unified framework for enzyme–substrate interaction prediction with progressive conditional deep learning.">
-  <meta property="og:image" content="https://hong-yu-zhang.github.io/OmniESI/media/cover.jpg?v=3">
+  <meta property="og:image" content="https://hong-yu-zhang.github.io/OmniESI/media/cover.jpg">
   <meta property="og:url" content="https://hong-yu-zhang.github.io/OmniESI/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://hong-yu-zhang.github.io/OmniESI/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dm-sans-latin.woff2">
-  <link rel="preload" as="image" href="media/complex.webp?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="results.css?v=3">
+  <link rel="preload" as="image" href="media/complex.webp">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="results.css?v=4">
   <script defer src="data.js"></script>
-  <script defer src="main.js?v=3"></script>
-  <script defer src="results.js?v=3"></script>
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="gallery.js"></script>
+  <script defer src="main.js?v=4"></script>
+  <script defer src="results.js?v=4"></script>
+  <link rel="stylesheet" href="gallery.css?v=4">
+  <script defer src="gallery.js?v=4"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -41,8 +41,8 @@
   <div class="wrap nav">
     <a href="#top" class="brand"><img src="mark.svg" alt="" width="38" height="38">OmniESI</a>
     <nav id="menu" aria-label="Main">
-      <a href="#top" aria-current="location">Overview</a><a href="#attention">Cases</a><a href="#film">Film</a>
-      <a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
+      <a href="#top" aria-current="location">Overview</a><a href="#results">Benchmarks</a><a href="#film">Film</a>
+      <a href="#method">Method</a><a href="#attention">Cases</a><a href="#paper">Paper</a>
     </nav>
     <a class="repo" href="https://github.com/Hong-yu-Zhang/OmniESI"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#external"/></svg></a>
     <button class="hamburger" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
@@ -55,15 +55,15 @@
       <div class="hero-copy">
         <p class="eyebrow"><i></i>Enzyme–substrate interactions</p>
         <h1 id="title">Omni<span>ESI</span></h1>
-        <p class="dek">A two-stage model that pairs protein sequences with molecular graphs.</p>
+        <p class="dek">Predicting enzyme kinetics, substrate pairing, active sites and mutational effects with one architecture.</p>
         <div class="actions">
-          <a class="btn primary" href="#film" id="watch"><svg><use href="#play"/></svg>Watch film</a>
-          <a class="btn outline" href="https://arxiv.org/abs/2506.17963"><svg><use href="#document-icon"/></svg>Read paper<svg class="small"><use href="#external"/></svg></a>
+          <a class="btn primary" href="#results">Benchmarks <svg class="turn"><use href="#arrow"/></svg></a>
+          <a class="btn outline" href="#film" id="watch"><svg><use href="#play"/></svg>Watch film</a>
         </div>
         <a class="credit" href="#paper">Zhiwei Nie<sup>†</sup>, Hongyu Zhang<sup>†</sup> et al. <svg class="small"><use href="#arrow"/></svg></a>
       </div>
       <figure class="structure">
-        <video loop muted playsinline preload="none" poster="media/complex.webp?v=3" id="complex" aria-label="Illustrative structure of adenylate kinase in complex with the inhibitor Ap5A" width="1024" height="1024"></video>
+        <video loop muted playsinline preload="none" poster="media/complex.webp" id="complex" aria-label="Illustrative structure of adenylate kinase in complex with the inhibitor Ap5A" width="1024" height="1024"></video>
         <figcaption>
           <a href="https://www.rcsb.org/structure/1AKE" title="Adenylate kinase with the inhibitor Ap5A, PDB 1AKE">Adenylate kinase · 1AKE <svg><use href="#external"/></svg></a>
           <button id="motion" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
@@ -71,144 +71,64 @@
       </figure>
     </div>
   </section>
-  <section id="attention" class="wrap block">
-    <p class="eyebrow">Case studies</p>
-    <div class="section-head">
-      <h2>Substrate attention</h2>
-      <span class="legend-mint">Regions highlighted by OmniESI</span>
-    </div>
-    <div class="reels">
-      <figure>
-        <div class="stage">
-          <video loop muted playsinline preload="none" width="1152" height="720" poster="media/amide.webp" data-src="media/amide.mp4" aria-label="Amide hydrolysis. The 3D view highlights the amide bond and water."></video>
-          <button class="expand" aria-label="Enlarge amide hydrolysis"><svg aria-hidden="true"><use href="#expand"/></svg></button>
-          <button class="play-reel" aria-label="Play amide hydrolysis"><svg aria-hidden="true"><use href="#play"/></svg></button>
-        </div>
-        <figcaption>
-          <h3>Amide hydrolysis</h3>
-          <a class="original" href="media/figures/attention-c.png" data-panel="Figure 3c · Amide hydrolysis" data-alt="Original enzyme and substrate attention map from Figure 3c.">Fig. 3c <svg><use href="#expand"/></svg></a>
-          <p>Attention centers on the amide bond and nearby water.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="stage">
-          <video loop muted playsinline preload="none" width="1152" height="720" poster="media/sugar.webp" data-src="media/sugar.mp4" aria-label="Glycosylation. The 3D view highlights groups at the outer edges of two sugar rings."></video>
-          <button class="expand" aria-label="Enlarge glycosylation"><svg aria-hidden="true"><use href="#expand"/></svg></button>
-          <button class="play-reel" aria-label="Play glycosylation"><svg aria-hidden="true"><use href="#play"/></svg></button>
-        </div>
-        <figcaption>
-          <h3>Glycosylation</h3>
-          <a class="original" href="media/figures/attention-d.png" data-panel="Figure 3d · Glycosylation" data-alt="Original enzyme and substrate attention map from Figure 3d.">Fig. 3d <svg><use href="#expand"/></svg></a>
-          <p>Attention peaks at the outer hydroxyl groups on both sugar rings.</p>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="reel-credit">
-      <a href="https://arxiv.org/pdf/2506.17963#page=8">3D illustrations based on Figure 3 <svg class="small"><use href="#external"/></svg></a>
-      <a href="#film" id="watch-cases"><svg class="small"><use href="#play"/></svg>Watch in film <span>00:48</span></a>
-    </div>
-  </section>
-  <dialog id="screen" aria-labelledby="reel-name">
-    <div><h3 id="reel-name"></h3><button aria-label="Close animation" autofocus>×</button></div>
-    <video loop muted controls playsinline preload="none"></video>
-  </dialog>
-  <section id="film" class="wrap block">
-    <p class="eyebrow">Film</p>
-    <div class="section-head">
-      <h2>OmniESI in two minutes</h2>
-      <a class="link" href="media/OmniESI.mp4?v=3" download><svg><use href="#down"/></svg>Download MP4</a>
-    </div>
-    <div class="cinema">
-      <video id="demo" controls playsinline preload="none" poster="media/cover.jpg?v=3" width="1920" height="1080" aria-label="OmniESI research film">
-        <source src="media/OmniESI.mp4?v=3" type="video/mp4">
-        <track kind="captions" src="media/en.vtt?v=3" srclang="en" label="English">
-        <track kind="subtitles" src="media/zh.vtt?v=3" srclang="zh" label="简体中文">
-        <a href="media/OmniESI.mp4?v=3">Open video</a>
-      </video>
-      <div class="playlist">
-        <h3 class="mono">Chapters</h3>
-        <button data-seek="0"><span>00:00</span>OmniESI</button>
-        <button data-seek="15"><span>00:15</span>Two stages</button>
-        <button data-seek="48"><span>00:48</span>Substrate attention</button>
-        <button data-seek="56"><span>00:56</span>Amide hydrolysis</button>
-        <button data-seek="68.5"><span>01:08</span>Glycosylation</button>
-        <button data-seek="81"><span>01:21</span>Results</button>
-      </div>
-    </div>
-    <label class="captions">Captions
-      <select id="language"><option value="">Off</option><option value="en">English</option><option value="zh" lang="zh">中文</option></select>
-    </label>
-    <details class="transcript"><summary>Read transcript</summary><div id="words">
-<p>OmniESI looks at an enzyme and its substrate as a pair.</p>
-<p>Here, a small molecule sits in the fold of an enzyme called adenylate kinase.</p>
-<p>The model starts with two inputs. A sequence for the enzyme, and a graph for the substrate.</p>
-<p>Each partner puts the other in context. Change the substrate, and the model sees the same enzyme differently.</p>
-<p>In the second stage, the model combines the two views. It then weighs individual residues in the enzyme and atoms in the substrate.</p>
-<p>In these two examples, the green highlights trace the model’s attention.</p>
-<p>First, amide hydrolysis. Attention gathers around the amide bond and extends to the water molecule above it.</p>
-<p>In glycosylation, the pattern spreads across two sugar rings. The strongest highlights fall on the outer hydroxyl groups.</p>
-<p>These plots show how the model groups enzyme and substrate pairs. With both stages, the two colors separate more clearly.</p>
-<p>On the pairing test, with over 13,000 pairs, OmniESI correctly classified nearly 95%.</p>
-<p>For active sites, the model reached an F1 score of 0.827.</p>
-</div></details>
-  </section>
-  <section id="method" class="band">
-    <div class="wrap block">
-      <p class="eyebrow">Method</p>
-      <div class="section-head">
-        <h2>Two-stage conditioning</h2>
-        <a class="link" href="https://arxiv.org/pdf/2506.17963#page=5">Architecture<svg class="small"><use href="#external"/></svg></a>
-      </div>
-      <div class="steps">
-        <div class="diagram" aria-hidden="true">
-          <canvas id="mechanism"></canvas>
-          <div class="key mono"><span>Enzyme</span><span>Substrate</span></div>
-        </div>
-        <div class="explanation">
-          <button class="step" aria-pressed="true">
-            <small>Stage 01 &nbsp; / &nbsp; BCFM</small>
-            <strong>Pair conditioning</strong>
-            <span>The substrate changes how the model represents the enzyme, and vice versa.</span>
-          </button>
-          <button class="step" aria-pressed="false">
-            <small>Stage 02 &nbsp; / &nbsp; CCFM</small>
-            <strong>Catalytic context</strong>
-            <span>The combined representation guides attention to individual residues and substrate atoms.</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="results" class="wrap block findings">
-    <p class="eyebrow">Selected results</p>
-    <div class="section-head">
-      <h2>Four tasks, seven benchmarks</h2>
-      <a class="link" href="#benchmarks">All metrics <svg class="turn"><use href="#arrow"/></svg></a>
-    </div>
+  <section id="results" class="wrap" aria-label="Benchmark highlights">
     <div class="headlines" role="group" aria-label="Selected test results">
-      <a href="#kinetics">
+      <a href="#benchmarks" data-chart="0,0,0">
         <span>Turnover rate <svg><use href="#arrow"/></svg></span>
         <strong>0.638 <small>R²</small></strong>
-        <span>CatPred <b>0.602</b> · Standard split</span>
+        <span>CatPred <b>0.602</b> · Standard</span>
       </a>
-      <a href="#pairing">
+      <a href="#benchmarks" data-chart="3,2,0">
         <span>Substrate pairing <svg><use href="#arrow"/></svg></span>
         <strong>94.6% <small>Accuracy</small></strong>
         <span>ESP <b>91.5%</b> · Overall</span>
       </a>
-      <a href="#sites">
+      <a href="#benchmarks" data-chart="4,0,0">
         <span>Active sites <svg><use href="#arrow"/></svg></span>
         <strong>0.827 <small>F1</small></strong>
         <span>EasIFA-ESM <b>0.792</b> · Overall</span>
       </a>
-      <a href="#effects">
+      <a href="#benchmarks" data-chart="5,2,0">
         <span>Single-point effects <svg><use href="#arrow"/></svg></span>
         <strong>0.898 <small>AUROC</small></strong>
         <span>UniKP <b>0.679</b> · Balanced test</span>
       </a>
     </div>
+  </section>
+  <section id="benchmarks" class="wrap block" aria-label="Benchmark explorer">
+    <p class="eyebrow">Model comparison</p>
+    <div class="section-head">
+      <h2>Four tasks, seven benchmarks</h2>
+      <a class="link" id="source" href="https://arxiv.org/pdf/2506.17963#page=29">Table S1<svg class="small"><use href="#external"/></svg></a>
+    </div>
+    <div class="categories" aria-label="Task" role="group"></div>
+    <div class="bench">
+      <div class="options">
+        <label id="target-wrap">Parameter<select id="target"><option value="0">Turnover number (kcat)</option><option value="1">Michaelis constant (Km)</option><option value="2">Inhibition constant (Ki)</option></select></label>
+        <label><span id="metric-name">Metric</span><select id="metric"></select></label>
+        <label id="split-wrap"><span id="split-label">Maximum sequence identity</span><select id="split"></select></label>
+      </div>
+      <div class="chart" aria-live="polite" aria-atomic="true">
+        <div class="chart-head"><h3 id="chart-title"></h3><span class="mono" id="dataset"></span></div>
+        <div class="plots">
+          <div class="bars"></div>
+          <div class="trend" hidden>
+            <div class="legend"></div>
+            <div class="curve"></div>
+            <div class="axis"></div>
+          </div>
+        </div>
+        <div class="finding">
+          <span id="score-delta"></span>
+          <a href="#film" id="watch-result"><svg class="small"><use href="#play"/></svg>Watch in film <span></span></a>
+        </div>
+      </div>
+    </div>
+    <p class="note" id="qualifier"></p>
+    <noscript>See <a href="https://arxiv.org/pdf/2506.17963#page=29">the supplementary tables</a> for all results.</noscript>
+    <div class="findings">
     <details id="scores">
-      <summary>Results by test split</summary>
+      <summary>Detailed results by test split</summary>
     <article id="kinetics" class="result-split">
       <div>
         <h3>Enzyme kinetics</h3>
@@ -271,6 +191,77 @@
       </div>
     </article>
     </details>
+    </div>
+  </section>
+  <section id="film" class="wrap block">
+    <p class="eyebrow">Film</p>
+    <div class="section-head">
+      <h2>OmniESI in two minutes</h2>
+      <a class="link" href="media/OmniESI.mp4?v=4" download><svg><use href="#down"/></svg>Download MP4</a>
+    </div>
+    <div class="cinema">
+      <video id="demo" controls playsinline preload="none" poster="media/cover.jpg?v=3" width="1920" height="1080" aria-label="OmniESI research film">
+        <source src="media/OmniESI.mp4?v=4" type="video/mp4">
+        <track kind="captions" src="media/en.vtt?v=4" srclang="en" label="English">
+        <track kind="subtitles" src="media/zh.vtt?v=4" srclang="zh" label="简体中文">
+        <a href="media/OmniESI.mp4?v=4">Open video</a>
+      </video>
+      <div class="playlist">
+        <h3 class="mono">Chapters</h3>
+        <button data-seek="6.5"><span>00:06</span>Benchmark overview</button>
+        <button data-seek="25"><span>00:25</span>Enzyme kinetics</button>
+        <button data-seek="36"><span>00:36</span>Generalization</button>
+        <button data-seek="48"><span>00:48</span>Substrate pairing</button>
+        <button data-seek="59"><span>00:59</span>Active sites</button>
+        <button data-seek="67.5"><span>01:07</span>Single-point effects</button>
+        <button data-seek="80"><span>01:20</span>Two stages</button>
+        <button data-seek="92.5"><span>01:32</span>Stage ablation</button>
+        <button data-seek="104"><span>01:44</span>Attention maps</button>
+      </div>
+    </div>
+    <label class="captions">Captions
+      <select id="language"><option value="">Off</option><option value="en">English</option><option value="zh" lang="zh">中文</option></select>
+    </label>
+    <details class="transcript"><summary>Read transcript</summary><div id="words">
+<p>OmniESI looks at an enzyme and its substrate as a pair.</p>
+<p>Seven benchmarks cover kinetics, substrate pairing, active sites, and mutational effects.</p>
+<p>The model starts with two inputs. A sequence for the enzyme, and a graph for the substrate.</p>
+<p>On the standard test split, OmniESI outscored CatPred on all three kinetic parameters. The largest gain was in turnover rate.</p>
+<p>As sequence similarity falls, the results vary. For the inhibition constant, OmniESI leads at all five cutoffs. At 40%, CatPred leads on turnover.</p>
+<p>On the pairing test, with over 13,000 pairs, OmniESI correctly classified nearly 95%.</p>
+<p>For active sites, the model reached an F1 score of 0.827.</p>
+<p>The single-point mutation test balances fitness gains and losses. The area under the precision–recall curve rose from 0.594 to 0.928.</p>
+<p>The model works in two stages. Each partner shapes how the other is represented. The two views then come together to focus attention on individual residues and atoms.</p>
+<p>These plots show how the model groups enzyme and substrate pairs. With both stages, the two colors separate more clearly.</p>
+<p>In these two examples, the green highlights trace the model’s attention.</p>
+</div></details>
+  </section>
+  <section id="method" class="band">
+    <div class="wrap block">
+      <p class="eyebrow">Method</p>
+      <div class="section-head">
+        <h2>Two-stage conditioning</h2>
+        <a class="link" href="https://arxiv.org/pdf/2506.17963#page=5">Architecture<svg class="small"><use href="#external"/></svg></a>
+      </div>
+      <div class="steps">
+        <div class="diagram" aria-hidden="true">
+          <canvas id="mechanism"></canvas>
+          <div class="key mono"><span>Enzyme</span><span>Substrate</span></div>
+        </div>
+        <div class="explanation">
+          <button class="step" aria-pressed="true">
+            <small>Stage 01 &nbsp; / &nbsp; BCFM</small>
+            <strong>Pair conditioning</strong>
+            <span>The substrate changes how the model represents the enzyme, and vice versa.</span>
+          </button>
+          <button class="step" aria-pressed="false">
+            <small>Stage 02 &nbsp; / &nbsp; CCFM</small>
+            <strong>Catalytic context</strong>
+            <span>The combined representation guides attention to individual residues and substrate atoms.</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
   <section id="ablation" class="band">
     <div class="wrap block findings">
@@ -292,35 +283,46 @@
     <div><h3 id="plate-title"></h3><button aria-label="Close figure" autofocus>×</button></div>
     <img alt="">
   </dialog>
-  <section id="benchmarks" class="wrap block">
-    <p class="eyebrow">Benchmarks</p>
+  <section id="attention" class="wrap block">
     <div class="section-head">
-      <h2>Compare models</h2>
-      <a class="link" id="source" href="https://arxiv.org/pdf/2506.17963#page=29">Table S1<svg class="small"><use href="#external"/></svg></a>
+      <h2>Substrate attention</h2>
+      <span class="legend-mint">Attention highlights</span>
     </div>
-    <div class="categories" aria-label="Task" role="group"></div>
-    <div class="bench">
-      <div class="options">
-        <label id="target-wrap">Parameter<select id="target"><option value="0">Turnover number (kcat)</option><option value="1">Michaelis constant (Km)</option><option value="2">Inhibition constant (Ki)</option></select></label>
-        <label><span id="metric-name">Metric</span><select id="metric"></select></label>
-        <label id="split-wrap"><span id="split-label">Maximum sequence identity</span><select id="split"></select></label>
-      </div>
-      <div class="chart" aria-live="polite" aria-atomic="true">
-        <div class="chart-head"><h3 id="chart-title"></h3><span class="mono" id="dataset"></span></div>
-        <div class="plots">
-          <div class="bars"></div>
-          <div class="trend" hidden>
-            <div class="legend"></div>
-            <div class="curve"></div>
-            <div class="axis"></div>
-          </div>
+    <div class="reels">
+      <figure>
+        <div class="stage">
+          <video loop muted playsinline preload="none" width="1152" height="720" poster="media/amide.webp" data-src="media/amide.mp4" aria-label="Amide hydrolysis. The 3D view highlights the amide bond and water."></video>
+          <button class="expand" aria-label="Enlarge amide hydrolysis"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="play-reel" aria-label="Play amide hydrolysis"><svg aria-hidden="true"><use href="#play"/></svg></button>
         </div>
-        <div class="finding"></div>
-      </div>
+        <figcaption>
+          <h3>Amide hydrolysis</h3>
+          <a class="original" href="media/figures/attention-c.png" data-panel="Figure 3c · Amide hydrolysis" data-alt="Original enzyme and substrate attention map from Figure 3c.">Fig. 3c <svg><use href="#expand"/></svg></a>
+          <p>Amide bond and water</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="stage">
+          <video loop muted playsinline preload="none" width="1152" height="720" poster="media/sugar.webp" data-src="media/sugar.mp4" aria-label="Glycosylation. The 3D view highlights groups at the outer edges of two sugar rings."></video>
+          <button class="expand" aria-label="Enlarge glycosylation"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="play-reel" aria-label="Play glycosylation"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        </div>
+        <figcaption>
+          <h3>Glycosylation</h3>
+          <a class="original" href="media/figures/attention-d.png" data-panel="Figure 3d · Glycosylation" data-alt="Original enzyme and substrate attention map from Figure 3d.">Fig. 3d <svg><use href="#expand"/></svg></a>
+          <p>Outer hydroxyl groups</p>
+        </figcaption>
+      </figure>
     </div>
-    <p class="note" id="qualifier"></p>
-    <noscript>See <a href="https://arxiv.org/pdf/2506.17963#page=29">the supplementary tables</a> for all results.</noscript>
+    <div class="reel-credit">
+      <a href="https://arxiv.org/pdf/2506.17963#page=8">3D illustrations based on Figure 3 <svg class="small"><use href="#external"/></svg></a>
+      <a href="#film" id="watch-cases"><svg class="small"><use href="#play"/></svg>Watch in film <span>01:44</span></a>
+    </div>
   </section>
+  <dialog id="screen" aria-labelledby="reel-name">
+    <div><h3 id="reel-name"></h3><button aria-label="Close animation" autofocus>×</button></div>
+    <video loop muted controls playsinline preload="none"></video>
+  </dialog>
   <section id="paper" class="band">
     <div class="wrap block">
       <p class="eyebrow">Publication</p>

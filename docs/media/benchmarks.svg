@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="848" viewBox="0 0 920 848" role="img" aria-labelledby="title desc">
+  <title id="title">Four tasks, seven benchmarks</title>
+  <desc id="desc">Selected OmniESI results. Turnover R² on the standard split is 0.638 versus 0.602 for CatPred. Overall pairing accuracy is 94.6% versus 91.5% for ESP. Overall active site F1 is 0.827 versus 0.792 for EasIFA-ESM. Single-point effects AUROC on the balanced test set is 0.898 versus 0.679 for UniKP.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#181c36"/>
+      <stop offset=".55" stop-color="#101325"/>
+      <stop offset="1" stop-color="#0c0e1c"/>
+    </linearGradient>
+    <linearGradient id="ice">
+      <stop stop-color="#a698ff"/>
+      <stop offset="1" stop-color="#86e6ff"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="1" y1=".1" x2=".1" y2=".75">
+      <stop stop-color="#87edff"/>
+      <stop offset="1" stop-color="#ac91ff"/>
+    </linearGradient>
+    <g id="tracks" fill="#262c44">
+      <rect x="216" y="75" width="500" height="16" rx="5"/>
+      <rect x="216" y="119" width="500" height="16" rx="5"/>
+    </g>
+    <style>
+      text { font-family: Arial, "Liberation Sans", sans-serif; fill: #f6f7ff; }
+      .title { font-size: 49px; font-weight: 700; letter-spacing: -1.7px; }
+      .task { font-size: 37px; font-weight: 700; letter-spacing: -1px; }
+      .detail { font-size: 30px; fill: #c1c6e0; text-anchor: end; }
+      .model { font-size: 31px; font-weight: 700; fill: #92deff; }
+      .base { font-size: 31px; fill: #ffca82; }
+      .value { font-size: 35px; text-anchor: end; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect width="920" height="848" rx="24" fill="url(#ground)"/>
+  <g transform="translate(43 32) scale(1.1)">
+    <g fill="none" stroke="url(#orbit)" stroke-width="2.8" transform="rotate(-42 24 24)">
+      <ellipse cx="24" cy="24" rx="21" ry="10"/>
+      <ellipse cx="24" cy="24" rx="21" ry="10" transform="rotate(62 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="4.4" fill="#ffc173"/>
+  </g>
+  <text class="title" x="117" y="76">Four tasks, seven benchmarks</text>
+  <path d="M44 118H876 M44 294H876 M44 470H876 M44 646H876" stroke="#393e59" stroke-width="1.5"/>
+  <!-- Every track spans 500 units, from zero to one (or 100%). -->
+  <g transform="translate(44 133)">
+    <text class="task" y="35">Turnover rate</text>
+    <text class="detail" x="832" y="35">R² · Standard split</text>
+    <text class="model" y="94">OmniESI</text>
+    <text class="base" y="138">CatPred</text>
+    <use href="#tracks"/>
+    <rect x="216" y="75" width="319" height="16" rx="5" fill="url(#ice)"/>
+    <rect x="216" y="119" width="301" height="16" rx="5" fill="#ffca82"/>
+    <text class="model value" x="832" y="95">0.638</text>
+    <text class="base value" x="832" y="139">0.602</text>
+  </g>
+  <g transform="translate(44 309)">
+    <text class="task" y="35">Substrate pairing</text>
+    <text class="detail" x="832" y="35">Accuracy · Overall</text>
+    <text class="model" y="94">OmniESI</text>
+    <text class="base" y="138">ESP</text>
+    <use href="#tracks"/>
+    <rect x="216" y="75" width="473" height="16" rx="5" fill="url(#ice)"/>
+    <rect x="216" y="119" width="457.5" height="16" rx="5" fill="#ffca82"/>
+    <text class="model value" x="832" y="95">94.6%</text>
+    <text class="base value" x="832" y="139">91.5%</text>
+  </g>
+  <g transform="translate(44 485)">
+    <text class="task" y="35">Active sites</text>
+    <text class="detail" x="832" y="35">F1 · Overall</text>
+    <text class="model" y="94">OmniESI</text>
+    <text class="base" y="138">EasIFA-ESM</text>
+    <use href="#tracks"/>
+    <rect x="216" y="75" width="413.5" height="16" rx="5" fill="url(#ice)"/>
+    <rect x="216" y="119" width="396" height="16" rx="5" fill="#ffca82"/>
+    <text class="model value" x="832" y="95">0.827</text>
+    <text class="base value" x="832" y="139">0.792</text>
+  </g>
+  <g transform="translate(44 661)">
+    <text class="task" y="35">Single-point effects</text>
+    <text class="detail" x="832" y="35">AUROC · Balanced test</text>
+    <text class="model" y="94">OmniESI</text>
+    <text class="base" y="138">UniKP</text>
+    <use href="#tracks"/>
+    <rect x="216" y="75" width="449" height="16" rx="5" fill="url(#ice)"/>
+    <rect x="216" y="119" width="339.5" height="16" rx="5" fill="#ffca82"/>
+    <text class="model value" x="832" y="95">0.898</text>
+    <text class="base value" x="832" y="139">0.679</text>
+  </g>
+</svg>

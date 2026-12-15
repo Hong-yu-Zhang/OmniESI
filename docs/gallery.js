@@ -78,14 +78,13 @@
     refresh();
   }).observe(screen, {attributeFilter: ['open']});
   new MutationObserver(refresh).observe($('#viewer'), {attributeFilter: ['open']});
-  $('#watch-cases').addEventListener('click', () => playFilm(48));
+  $('#watch-cases').addEventListener('click', () => playFilm(104));
 
   const scores = $('#scores');
   function reveal(hash) {
     const target = hash && document.getElementById(hash.slice(1));
     if (target && scores.contains(target)) scores.open = true;
   }
-  for (const a of $$('.headlines a')) a.addEventListener('click', () => reveal(a.hash));
   window.addEventListener('hashchange', () => reveal(location.hash));
   reveal(location.hash);
 })();

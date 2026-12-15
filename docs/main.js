@@ -214,7 +214,7 @@ chapters.forEach(button => button.onclick=()=>{
   if(innerWidth<1150) demo.scrollIntoView({block:'center'});
 });
 function markChapter(){
-  const index=chapters.reduce((idx,b,i)=>+b.dataset.seek<=demo.currentTime?i:idx,0);
+  const index=chapters.reduce((idx,b,i)=>+b.dataset.seek<=demo.currentTime?i:idx,-1);
   chapters.forEach((b,i)=>{
     if(i===index) b.setAttribute('aria-current','true');
     else b.removeAttribute('aria-current');
@@ -256,6 +256,7 @@ function updateChart(){
   const key=d.metrics[+metric.value],lower=key==='MAE';
   const col=+split.value*d.metrics.length + +metric.value;
   const values=Object.entries(d.rows).map(([name,arr])=>[name,arr[col]]);
+  const comparator=task===6?'Baseline':Object.keys(d.rows)[1];
   const limit=lower?Math.ceil(Math.max(...values.map(r=>r[1]))*10)/10:1;
   $('#chart-title').textContent=d.name+' · '+key;
   $('#dataset').textContent=d.dataset+'  /  '+(lower?'Lower':'Higher')+' is better';
@@ -263,7 +264,7 @@ function updateChart(){
   bars.replaceChildren();
   for(const [name,value] of values){
     const row=document.createElement('div');
-    row.className='row';
+    row.className=name===comparator?'row comparison':'row';
     const track=document.createElement('span');
     track.className='rail';
     const bar=document.createElement('i');
@@ -274,11 +275,18 @@ function updateChart(){
     row.append(name,track,number);
     bars.append(row);
   }
-  const [other,score]=task===6 ? values[3] : values.slice(1).sort((a,b)=>lower?a[1]-b[1]:b[1]-a[1])[0];
+  const [other,score]=values.find(([name])=>name===comparator);
   const diff=values[0][1]-score;
   const magnitude=Math.abs(diff).toFixed(3);
-  const ref=task===6?'the baseline without either stage':other;
-  $('.finding').textContent='OmniESI · '+key+' is '+magnitude+(diff>0?' higher':' lower')+' than '+ref+'.';
+  const ref=task===6?'the baseline':other;
+  const gap=key==='Accuracy'?(Math.abs(diff)*100).toFixed(1)+' percentage points':magnitude;
+  const direction=diff>0?' higher':' lower';
+  $('#score-delta').textContent=diff===0?'OmniESI and '+ref+' tie on '+key+'.':
+    key+' is '+gap+direction+' for OmniESI than for '+ref+'.';
+  const cue=[25,25,36,48,59,67.5,92.5][task];
+  const chapter=chapters.find(button=>+button.dataset.seek===cue);
+  $('#watch-result span').textContent=chapter.querySelector('span').textContent;
+  $('#watch-result').onclick=()=>playFilm(cue);
   let note='Sequence identity refers to the closest training enzyme. The 100% cutoff includes the full test set.';
   if(task===3||task===4) note='Test enzymes share at most 80% sequence identity with any training enzyme.';
   if(task===5) note='The single-point test set contains equal numbers of examples from each class.';

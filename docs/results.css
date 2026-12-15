@@ -217,3 +217,78 @@
   .headlines small,.headlines span:last-child{font-size:10px}
   .effect-plot .table-foot{gap:7px;font-size:12px}
 }
+
+/* The opening comparisons share the film's zero-to-one scale. */
+.score-bars{display:grid;gap:5px;margin:5px 0 7px}
+.score-bars i{display:block;height:6px;background:#242940;border-radius:6px}
+.score-bars i::before{content:"";display:block;width:var(--value);height:100%;border-radius:inherit;transform-origin:left;background:linear-gradient(90deg,#a79bfc,var(--ice));animation:grow .88s cubic-bezier(.17,.87,.31,1)}
+.score-bars i+i::before{background:var(--gold);animation-duration:1.08s}
+.headlines span:last-child b{color:var(--gold)}
+.headlines{padding-block:23px}
+#benchmarks{padding-block:clamp(44px,4.5vw,70px)}
+#benchmarks .section-head{margin-bottom:29px}
+#benchmarks .options{padding-block:20px 23px}
+#benchmarks .chart{padding-block:26px}
+#benchmarks .plots{margin-block:23px}
+#benchmarks .finding{padding-top:17px;font-size:16px}
+.comparison .rail i{background:var(--gold)}
+.comparison b{color:var(--gold)}
+#film .playlist button{padding:clamp(8px,.79vw,14px) 8%;gap:14px}
+#film .playlist h3{margin:0 8% 13px}
+#method .wrap.block{padding-bottom:clamp(50px,5vw,76px)}
+#ablation{border-top:0}
+#ablation .wrap.block{padding-top:clamp(46px,4.3vw,68px);border-top:1px solid var(--hair)}
+@media(min-width:761px){
+ .intro{min-height:clamp(450px,38vw,576px)}
+ .hero-copy{padding-block:38px}
+ .structure{width:47%;right:-1%}
+ .structure figcaption{bottom:8%}
+ .dek{font-size:clamp(21px,1.82vw,28px)}
+ h1{margin-block:16px 17px;font-size:clamp(88px,8.8vw,138px)}
+ .actions{margin:29px 0 20px}
+}
+@media(min-width:761px) and (max-width:1150px){
+ #film .playlist button{padding:14px 9px;gap:10px}
+ .structure figcaption{bottom:0}
+ .hero-copy{width:53%}
+}
+@media(max-width:760px){
+ .structure{width:min(78%,330px);margin-top:-10px}
+ .structure figcaption{bottom:3%;right:-8%}
+ .structure a{font-size:9px}
+ .hero-copy{padding-top:30px}
+ .headlines{padding-block:17px;gap:18px 0}
+ .score-bars{gap:3px;margin:3px 0}
+ .score-bars i{height:4px}
+ .dek{font-size:clamp(17px,4vw,20px)}
+ .actions{margin:18px 0 12px}
+ #benchmarks .section-head{margin-bottom:20px}
+ #benchmarks .plots{margin-block:20px}
+ #benchmarks .options{padding:16px;gap:12px}
+ #benchmarks .chart{padding:18px 16px}
+ #film .playlist button{padding:10px 14px;gap:13px}
+ .playlist{grid-template-columns:1fr 1fr;padding:7px}
+}
+@media(max-width:540px){
+ .playlist{grid-template-columns:1fr}
+ .hero-copy .btn{font-size:14px;height:44px;padding:0 14px}
+}
+@media(max-width:370px){
+ .hero-copy .btn{font-size:13px;padding:0 10px}
+ .structure{margin-top:0}
+}
+.finding{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+#watch-result{display:inline-flex;gap:9px;align-items:center;color:var(--ice);font-size:15px;font-weight:500}
+#watch-result span{font:13px var(--mono)}
+#watch-result:hover{color:white}
+#results .headlines a{align-content:start}
+@media(max-width:760px){
+  #benchmarks .options{display:grid;grid-template-columns:auto 1fr;gap:12px}
+  #benchmarks #target-wrap{grid-column:1/-1}
+  #benchmarks #split-label{display:block}
+  #benchmarks .options label{min-width:0;font-size:12px;align-self:end}
+  #benchmarks .options select{font-size:15px;padding:9px 30px 9px 10px;background-position:right 10px center}
+  #benchmarks .options label:only-of-type,#benchmarks .options:not(:has(#split-wrap:not([hidden]))) label{grid-column:1/-1}
+  #benchmarks .note{font-size:14px}
+  #benchmarks h2{font-size:clamp(30px,8vw,45px)}
+}

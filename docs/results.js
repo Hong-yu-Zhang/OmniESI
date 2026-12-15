@@ -8,6 +8,21 @@
     return (value < 0 ? '−' : '+') + Math.abs(value).toFixed(digits);
   }
 
+  for (const link of $$('.headlines a')) {
+    const [index, score] = link.dataset.chart.split(',').map(Number);
+    const data = benchmarks[index];
+    const [ours, baseline] = Object.values(data.rows);
+    const pair = document.createElement('span');
+    pair.className = 'score-bars';
+    pair.setAttribute('aria-hidden', 'true');
+    for (const row of [ours, baseline]) {
+      const bar = document.createElement('i');
+      bar.style.setProperty('--value', (row[score] * 100) + '%');
+      pair.append(bar);
+    }
+    link.querySelector('strong').after(pair);
+  }
+
   // Each link also preselects its own task, metric and test split.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-chart]');

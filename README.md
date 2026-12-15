@@ -1,15 +1,15 @@
 # OmniESI
 
-[**Project page**](https://hong-yu-zhang.github.io/OmniESI/) · [**3D case studies**](https://hong-yu-zhang.github.io/OmniESI/#attention) · [**Watch the film**](https://hong-yu-zhang.github.io/OmniESI/#film) · [**Results**](https://hong-yu-zhang.github.io/OmniESI/#results) · [**arXiv**](https://arxiv.org/abs/2506.17963)
+[**Project page**](https://hong-yu-zhang.github.io/OmniESI/) · [**Benchmark explorer**](https://hong-yu-zhang.github.io/OmniESI/#benchmarks) · [**Watch the film**](https://hong-yu-zhang.github.io/OmniESI/#film) · [**arXiv**](https://arxiv.org/abs/2506.17963)
 
 Official repository for [*OmniESI: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning*](https://arxiv.org/abs/2506.17963).
 
-[![Amide hydrolysis and glycosylation. Green highlights show substrate attention.](docs/media/cases.webp)](https://hong-yu-zhang.github.io/OmniESI/#attention)
+[![Four tasks, seven benchmarks. OmniESI achieves 0.638 turnover R², 94.6% pairing accuracy, 0.827 active site F1 and 0.898 single-point AUROC.](docs/media/benchmarks.svg)](https://hong-yu-zhang.github.io/OmniESI/#results)
 
-3D illustrations of substrate attention from [Figure 3c–d](https://arxiv.org/pdf/2506.17963#page=8). [Watch the two-minute film](https://hong-yu-zhang.github.io/OmniESI/#film) with English and Chinese subtitles or [download the 1080p video](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4?v=3).
+[Compare models across test splits](https://hong-yu-zhang.github.io/OmniESI/#benchmarks) · [3D cases](https://hong-yu-zhang.github.io/OmniESI/#attention) · [Download the film in 1080p](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4?v=4)
 
 <details>
-<summary>Selected results</summary>
+<summary>Test sets and baseline scores</summary>
 
 | Task | Test set | Metric | OmniESI | Comparison |
 | --- | --- | --- | ---: | --- |
@@ -18,7 +18,7 @@ Official repository for [*OmniESI: A unified framework for enzyme-substrate inte
 | [Active sites](https://hong-yu-zhang.github.io/OmniESI/#sites) | SwissProt E-RXN ASA, overall | F1 | **0.827** | EasIFA-ESM 0.792 |
 | [Single-point effects](https://hong-yu-zhang.github.io/OmniESI/#effects) | Balanced test set | AUROC | **0.898** | UniKP 0.679 |
 
-[Compare models](https://hong-yu-zhang.github.io/OmniESI/#benchmarks) · [Stage ablation](https://hong-yu-zhang.github.io/OmniESI/#ablation)
+[Stage ablation](https://hong-yu-zhang.github.io/OmniESI/#ablation) · [Supplementary tables](https://arxiv.org/pdf/2506.17963#page=29)
 
 </details>
 
