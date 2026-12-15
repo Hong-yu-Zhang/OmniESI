@@ -4,28 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OmniESI — Enzyme–substrate interaction prediction</title>
-  <meta name="description" content="Explore how OmniESI models enzyme–substrate interactions in two stages. Watch the two-minute film and compare the published results across four tasks.">
+  <meta name="description" content="Two 3D case studies, a short film and benchmark results for OmniESI, a model of enzyme–substrate interactions.">
   <meta name="theme-color" content="#090b16">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OmniESI — Enzyme–substrate interaction prediction">
   <meta property="og:description" content="A unified framework for enzyme–substrate interaction prediction with progressive conditional deep learning.">
-  <meta property="og:image" content="https://hong-yu-zhang.github.io/OmniESI/media/cover.jpg">
+  <meta property="og:image" content="https://hong-yu-zhang.github.io/OmniESI/media/cover.jpg?v=3">
   <meta property="og:url" content="https://hong-yu-zhang.github.io/OmniESI/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://hong-yu-zhang.github.io/OmniESI/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dm-sans-latin.woff2">
-  <link rel="preload" as="image" href="media/complex.webp">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="results.css">
+  <link rel="preload" as="image" href="media/complex.webp?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="results.css?v=3">
   <script defer src="data.js"></script>
-  <script defer src="main.js"></script>
-  <script defer src="results.js"></script>
+  <script defer src="main.js?v=3"></script>
+  <script defer src="results.js?v=3"></script>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8q0-2.2 2-1l12 7q2 1.2 0 2.4l-12 7q-2 1.2-2-1z"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
   <symbol id="document-icon" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9zm0 0v6h6M9 13h6m-6 4h6"/></symbol>
@@ -38,8 +41,8 @@
   <div class="wrap nav">
     <a href="#top" class="brand"><img src="mark.svg" alt="" width="38" height="38">OmniESI</a>
     <nav id="menu" aria-label="Main">
-      <a href="#top" aria-current="location">Overview</a><a href="#film">Video</a>
-      <a href="#method">Method</a><a href="#results">Results</a><a href="#benchmarks">Explorer</a><a href="#paper">Paper</a>
+      <a href="#top" aria-current="location">Overview</a><a href="#attention">Cases</a><a href="#film">Film</a>
+      <a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
     </nav>
     <a class="repo" href="https://github.com/Hong-yu-Zhang/OmniESI"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#external"/></svg></a>
     <button class="hamburger" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
@@ -50,24 +53,139 @@
     <canvas aria-hidden="true" id="field"></canvas>
     <div class="wrap intro">
       <div class="hero-copy">
-        <p class="eyebrow"><i></i>Computational biology</p>
+        <p class="eyebrow"><i></i>Enzyme–substrate interactions</p>
         <h1 id="title">Omni<span>ESI</span></h1>
-        <p class="dek">A unified framework for enzyme–substrate interaction prediction with progressive conditional deep learning</p>
+        <p class="dek">A two-stage model that pairs protein sequences with molecular graphs.</p>
         <div class="actions">
-          <a class="btn primary" href="#film" id="watch"><svg><use href="#play"/></svg>Watch demo</a>
+          <a class="btn primary" href="#film" id="watch"><svg><use href="#play"/></svg>Watch film</a>
           <a class="btn outline" href="https://arxiv.org/abs/2506.17963"><svg><use href="#document-icon"/></svg>Read paper<svg class="small"><use href="#external"/></svg></a>
         </div>
         <a class="credit" href="#paper">Zhiwei Nie<sup>†</sup>, Hongyu Zhang<sup>†</sup> et al. <svg class="small"><use href="#arrow"/></svg></a>
       </div>
       <figure class="structure">
-        <video loop muted playsinline preload="none" poster="media/complex.webp" id="complex" aria-label="Illustrative structure of adenylate kinase in complex with the inhibitor Ap5A" width="1024" height="1024"></video>
+        <video loop muted playsinline preload="none" poster="media/complex.webp?v=3" id="complex" aria-label="Illustrative structure of adenylate kinase in complex with the inhibitor Ap5A" width="1024" height="1024"></video>
         <figcaption>
-          <a href="https://www.rcsb.org/structure/1AKE" title="Adenylate kinase with the inhibitor Ap5A, PDB 1AKE">PDB 1AKE <svg><use href="#external"/></svg></a>
+          <a href="https://www.rcsb.org/structure/1AKE" title="Adenylate kinase with the inhibitor Ap5A, PDB 1AKE">Adenylate kinase · 1AKE <svg><use href="#external"/></svg></a>
           <button id="motion" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
         </figcaption>
       </figure>
     </div>
-    <div class="wrap headlines" role="group" aria-label="Selected test results">
+  </section>
+  <section id="attention" class="wrap block">
+    <p class="eyebrow">Case studies</p>
+    <div class="section-head">
+      <h2>Substrate attention</h2>
+      <span class="legend-mint">Regions highlighted by OmniESI</span>
+    </div>
+    <div class="reels">
+      <figure>
+        <div class="stage">
+          <video loop muted playsinline preload="none" width="1152" height="720" poster="media/amide.webp" data-src="media/amide.mp4" aria-label="Amide hydrolysis. The 3D view highlights the amide bond and water."></video>
+          <button class="expand" aria-label="Enlarge amide hydrolysis"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="play-reel" aria-label="Play amide hydrolysis"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        </div>
+        <figcaption>
+          <h3>Amide hydrolysis</h3>
+          <a class="original" href="media/figures/attention-c.png" data-panel="Figure 3c · Amide hydrolysis" data-alt="Original enzyme and substrate attention map from Figure 3c.">Fig. 3c <svg><use href="#expand"/></svg></a>
+          <p>Attention centers on the amide bond and nearby water.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="stage">
+          <video loop muted playsinline preload="none" width="1152" height="720" poster="media/sugar.webp" data-src="media/sugar.mp4" aria-label="Glycosylation. The 3D view highlights groups at the outer edges of two sugar rings."></video>
+          <button class="expand" aria-label="Enlarge glycosylation"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="play-reel" aria-label="Play glycosylation"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        </div>
+        <figcaption>
+          <h3>Glycosylation</h3>
+          <a class="original" href="media/figures/attention-d.png" data-panel="Figure 3d · Glycosylation" data-alt="Original enzyme and substrate attention map from Figure 3d.">Fig. 3d <svg><use href="#expand"/></svg></a>
+          <p>Attention peaks at the outer hydroxyl groups on both sugar rings.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="reel-credit">
+      <a href="https://arxiv.org/pdf/2506.17963#page=8">3D illustrations based on Figure 3 <svg class="small"><use href="#external"/></svg></a>
+      <a href="#film" id="watch-cases"><svg class="small"><use href="#play"/></svg>Watch in film <span>00:48</span></a>
+    </div>
+  </section>
+  <dialog id="screen" aria-labelledby="reel-name">
+    <div><h3 id="reel-name"></h3><button aria-label="Close animation" autofocus>×</button></div>
+    <video loop muted controls playsinline preload="none"></video>
+  </dialog>
+  <section id="film" class="wrap block">
+    <p class="eyebrow">Film</p>
+    <div class="section-head">
+      <h2>OmniESI in two minutes</h2>
+      <a class="link" href="media/OmniESI.mp4?v=3" download><svg><use href="#down"/></svg>Download MP4</a>
+    </div>
+    <div class="cinema">
+      <video id="demo" controls playsinline preload="none" poster="media/cover.jpg?v=3" width="1920" height="1080" aria-label="OmniESI research film">
+        <source src="media/OmniESI.mp4?v=3" type="video/mp4">
+        <track kind="captions" src="media/en.vtt?v=3" srclang="en" label="English">
+        <track kind="subtitles" src="media/zh.vtt?v=3" srclang="zh" label="简体中文">
+        <a href="media/OmniESI.mp4?v=3">Open video</a>
+      </video>
+      <div class="playlist">
+        <h3 class="mono">Chapters</h3>
+        <button data-seek="0"><span>00:00</span>OmniESI</button>
+        <button data-seek="15"><span>00:15</span>Two stages</button>
+        <button data-seek="48"><span>00:48</span>Substrate attention</button>
+        <button data-seek="56"><span>00:56</span>Amide hydrolysis</button>
+        <button data-seek="68.5"><span>01:08</span>Glycosylation</button>
+        <button data-seek="81"><span>01:21</span>Results</button>
+      </div>
+    </div>
+    <label class="captions">Captions
+      <select id="language"><option value="">Off</option><option value="en">English</option><option value="zh" lang="zh">中文</option></select>
+    </label>
+    <details class="transcript"><summary>Read transcript</summary><div id="words">
+<p>OmniESI looks at an enzyme and its substrate as a pair.</p>
+<p>Here, a small molecule sits in the fold of an enzyme called adenylate kinase.</p>
+<p>The model starts with two inputs. A sequence for the enzyme, and a graph for the substrate.</p>
+<p>Each partner puts the other in context. Change the substrate, and the model sees the same enzyme differently.</p>
+<p>In the second stage, the model combines the two views. It then weighs individual residues in the enzyme and atoms in the substrate.</p>
+<p>In these two examples, the green highlights trace the model’s attention.</p>
+<p>First, amide hydrolysis. Attention gathers around the amide bond and extends to the water molecule above it.</p>
+<p>In glycosylation, the pattern spreads across two sugar rings. The strongest highlights fall on the outer hydroxyl groups.</p>
+<p>These plots show how the model groups enzyme and substrate pairs. With both stages, the two colors separate more clearly.</p>
+<p>On the pairing test, with over 13,000 pairs, OmniESI correctly classified nearly 95%.</p>
+<p>For active sites, the model reached an F1 score of 0.827.</p>
+</div></details>
+  </section>
+  <section id="method" class="band">
+    <div class="wrap block">
+      <p class="eyebrow">Method</p>
+      <div class="section-head">
+        <h2>Two-stage conditioning</h2>
+        <a class="link" href="https://arxiv.org/pdf/2506.17963#page=5">Architecture<svg class="small"><use href="#external"/></svg></a>
+      </div>
+      <div class="steps">
+        <div class="diagram" aria-hidden="true">
+          <canvas id="mechanism"></canvas>
+          <div class="key mono"><span>Enzyme</span><span>Substrate</span></div>
+        </div>
+        <div class="explanation">
+          <button class="step" aria-pressed="true">
+            <small>Stage 01 &nbsp; / &nbsp; BCFM</small>
+            <strong>Pair conditioning</strong>
+            <span>The substrate changes how the model represents the enzyme, and vice versa.</span>
+          </button>
+          <button class="step" aria-pressed="false">
+            <small>Stage 02 &nbsp; / &nbsp; CCFM</small>
+            <strong>Catalytic context</strong>
+            <span>The combined representation guides attention to individual residues and substrate atoms.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="results" class="wrap block findings">
+    <p class="eyebrow">Selected results</p>
+    <div class="section-head">
+      <h2>Four tasks, seven benchmarks</h2>
+      <a class="link" href="#benchmarks">All metrics <svg class="turn"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="headlines" role="group" aria-label="Selected test results">
       <a href="#kinetics">
         <span>Turnover rate <svg><use href="#arrow"/></svg></span>
         <strong>0.638 <small>R²</small></strong>
@@ -89,88 +207,12 @@
         <span>UniKP <b>0.679</b> · Balanced test</span>
       </a>
     </div>
-  </section>
-  <section id="film" class="wrap block">
-    <p class="eyebrow">01 <span>/</span> Video</p>
-    <div class="section-head">
-      <h2>OmniESI in two minutes</h2>
-      <a class="link" href="media/OmniESI.mp4?v=2" download><svg><use href="#down"/></svg>Download MP4</a>
-    </div>
-    <div class="cinema">
-      <video id="demo" controls playsinline preload="none" poster="media/cover.jpg" width="1920" height="1080" aria-label="OmniESI research film">
-        <source src="media/OmniESI.mp4?v=2" type="video/mp4">
-        <track kind="captions" src="media/en.vtt" srclang="en" label="English">
-        <track kind="subtitles" src="media/zh.vtt" srclang="zh" label="简体中文">
-        <a href="media/OmniESI.mp4?v=2">Open video</a>
-      </video>
-      <div class="playlist">
-        <h3 class="mono">Chapters</h3>
-        <button data-seek="0"><span>00:00</span>The question</button>
-        <button data-seek="15"><span>00:15</span>How it works</button>
-        <button data-seek="56"><span>00:56</span>Four tasks</button>
-        <button data-seek="68.5"><span>01:08</span>Turnover rate</button>
-        <button data-seek="81"><span>01:21</span>Generalization</button>
-        <button data-seek="92.5"><span>01:32</span>Pairing &amp; active sites</button>
-      </div>
-    </div>
-    <label class="captions">Captions
-      <select id="language"><option value="">Off</option><option value="en">English</option><option value="zh" lang="zh">中文</option></select>
-    </label>
-    <details class="transcript"><summary>Read transcript</summary><div id="words">
-<p>What makes a molecule a substrate for one enzyme, but not for another?</p>
-<p>A model can learn a great deal about a protein and a molecule separately, and still miss what matters when they meet.</p>
-<p>OmniESI models that relationship in two stages. It starts with an enzyme sequence and a graph of the substrate.</p>
-<p>In the first stage, each partner changes how the model represents the other. The same enzyme can now look different depending on the substrate.</p>
-<p>In the second stage, the model brings both views together. This shared context helps it focus on the residues and atoms most relevant to catalysis.</p>
-<p>The two stages together account for just 0.16% of the model’s parameters.</p>
-<p>The team evaluated the same architecture on seven benchmarks, covering enzyme kinetics, substrate pairing, active sites, and the effects of mutations.</p>
-<p>Take turnover rate. On the standard test split, the two stages together raised R² from 0.572 to 0.638.</p>
-<p>What happens when test enzymes are less similar to those in training? At the strictest cutoff, the two stages still helped, though CatPred scored higher.</p>
-<p>For substrate pairing, the model correctly classified almost ninety-five percent of pairs, even with sequence identity capped at eighty percent.</p>
-<p>And for active sites, it reached an F1 score of 0.827, across the full test set.</p>
-<p>Explore the results, read the paper, and find the code on the OmniESI project page.</p>
-</div></details>
-  </section>
-  <section id="method" class="band">
-    <div class="wrap block">
-      <p class="eyebrow">02 <span>/</span> Method</p>
-      <div class="section-head">
-        <h2>Learning from both partners</h2>
-        <a class="link" href="https://arxiv.org/pdf/2506.17963#page=5">Architecture figure<svg class="small"><use href="#external"/></svg></a>
-      </div>
-      <p class="lead">A protein and a molecule can each be familiar to a model. What changes when they meet? OmniESI starts with an enzyme sequence and a substrate graph, then refines how it represents each partner in two stages.</p>
-      <div class="steps">
-        <div class="diagram" aria-hidden="true">
-          <canvas id="mechanism"></canvas>
-          <div class="key mono"><span>Enzyme</span><span>Substrate</span></div>
-        </div>
-        <div class="explanation">
-          <button class="step" aria-pressed="true">
-            <small>Stage 01 &nbsp; / &nbsp; BCFM</small>
-            <strong>Model the pair</strong>
-            <span>Each partner guides how the model represents the other. The same enzyme can take on a different representation when the substrate changes.</span>
-          </button>
-          <button class="step" aria-pressed="false">
-            <small>Stage 02 &nbsp; / &nbsp; CCFM</small>
-            <strong>Focus on catalysis</strong>
-            <span>A joint representation of the pair guides the model toward the residues and atoms most relevant to catalysis.</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="results" class="wrap block findings">
-    <p class="eyebrow">03 <span>/</span> Selected results</p>
-    <div class="section-head">
-      <h2>Four tasks, seven benchmarks</h2>
-      <a class="link" href="#benchmarks">Explore all metrics <svg class="turn"><use href="#arrow"/></svg></a>
-    </div>
+    <details id="scores">
+      <summary>Results by test split</summary>
     <article id="kinetics" class="result-split">
       <div>
-        <p class="study-label">01 &nbsp; / &nbsp; Enzyme kinetics</p>
-        <h3>How well do predictions transfer?</h3>
-        <p>On the standard split, OmniESI has higher R² than CatPred for all three parameters. The largest gap appears at the 60% sequence identity cutoff, where R² for the inhibition constant <i>K</i><sub>i</sub> rises from <strong>0.362 to 0.463</strong>.</p>
-        <p>For <i>K</i><sub>i</sub>, OmniESI has higher R² and lower mean absolute error at <strong>all five cutoffs</strong>. For turnover rate, CatPred leads at 40% identity.</p>
+        <h3>Enzyme kinetics</h3>
+        <p>For the inhibition constant <i>K</i><sub>i</sub>, OmniESI has higher R² and lower mean absolute error than CatPred at all five cutoffs. For turnover rate, CatPred leads at 40% identity.</p>
         <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=29">CatPred-DB · Tables S1–S3 <svg><use href="#external"/></svg></a>
       </div>
       <div class="matrix">
@@ -192,9 +234,8 @@
     </article>
     <div class="twins">
       <article id="pairing">
-        <p class="study-label">02 &nbsp; / &nbsp; Substrate pairing</p>
-        <h3>Which pairs match?</h3>
-        <p>Across 13,336 test pairs, OmniESI reaches <strong>94.6% accuracy</strong>. It outperforms ESP in each of the three sequence identity intervals.</p>
+        <h3>Substrate pairing</h3>
+        <p>On 13,336 test pairs, OmniESI improves accuracy by <strong>3.1 percentage points</strong> over ESP.</p>
         <div class="rank" id="pair-table">
           <div class="secondary-scores" role="group" aria-label="Other overall pairing metrics"></div>
         </div>
@@ -204,9 +245,8 @@
         </div>
       </article>
       <article id="sites">
-        <p class="study-label">03 &nbsp; / &nbsp; Active sites</p>
-        <h3>Which residues matter?</h3>
-        <p>On 892 enzyme–reaction pairs, OmniESI achieves <strong>0.827 residue-level F1</strong>. It leads in four of five intervals. EasIFA-ESM leads at 40–50% identity.</p>
+        <h3>Active sites</h3>
+        <p>OmniESI leads in four of five intervals on residue-level F1. EasIFA-ESM leads at 40–50% identity.</p>
         <div class="rank" id="site-table"></div>
         <div class="table-foot">
           <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=31">SwissProt · Tables S6–S8 <svg><use href="#external"/></svg></a>
@@ -214,34 +254,11 @@
         </div>
       </article>
     </div>
-    <p class="note">Both overall test sets cap sequence identity to the closest training enzyme at 80%. Pairing differences are in percentage points (pp). F1 differences are absolute.</p>
-    <article id="attention" class="paper-panels">
-      <div class="result-head">
-        <h3>What does the model attend to?</h3>
-        <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=8">Figure 3c–d <svg><use href="#external"/></svg></a>
-      </div>
-      <p>These two examples come from a separate zero-shot evaluation on MCSA E-RXN CSA. Darker green indicates greater attention to an atom. The maps show how the model weighs the input, without establishing a reaction mechanism.</p>
-      <div class="case-grid">
-        <figure>
-          <a class="plate" href="media/figures/attention-c.png" data-panel="Figure 3c · Carboxypeptidase G2">
-            <img src="media/figures/attention-c.png" width="1521" height="617" loading="lazy" alt="Carboxypeptidase G2 and the paper’s atom-level attention map with a localized cluster of green highlights.">
-          </a>
-          <figcaption><strong>Carboxypeptidase G2</strong>Attention clusters near the center of the substrate and extends to the water molecule above it.</figcaption>
-        </figure>
-        <figure>
-          <a class="plate" href="media/figures/attention-d.png" data-panel="Figure 3d · Aldoxime dehydratase">
-            <img src="media/figures/attention-d.png" width="1472" height="617" loading="lazy" alt="Aldoxime dehydratase and the paper’s second attention map, with highlights spread across both rings.">
-          </a>
-          <figcaption><strong>Aldoxime dehydratase</strong>Several groups around the two rings receive attention, with the darkest highlights near the outer edges.</figcaption>
-        </figure>
-      </div>
-    </article>
+    <p class="note">Both test sets cap sequence identity at 80%. Accuracy differences are in percentage points (pp).</p>
     <article id="effects" class="result-split">
       <div>
-        <p class="study-label">04 &nbsp; / &nbsp; Mutational effects</p>
         <h3>Single-point effects</h3>
-        <p>On a balanced test set, OmniESI and UniKP classified whether a single change increased or decreased measured fitness. OmniESI improved AUROC from <strong>0.679 to 0.898</strong> and AUPRC from <strong>0.594 to 0.928</strong>.</p>
-        <p>The test set contains equal numbers from both classes, so accuracy here reflects that balance.</p>
+        <p>On a balanced test of changes in fitness, OmniESI reaches <strong>0.898 AUROC</strong> and <strong>0.928 AUPRC</strong>.</p>
         <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=32">Single-point test set · Table S9 <svg><use href="#external"/></svg></a>
       </div>
       <div class="effect-plot" role="group" aria-label="Five single-point classification metrics compared with UniKP">
@@ -253,23 +270,22 @@
         </div>
       </div>
     </article>
+    </details>
   </section>
   <section id="ablation" class="band">
     <div class="wrap block findings">
-      <p class="eyebrow">04 <span>/</span> Ablation study</p>
+      <p class="eyebrow">Stage ablation</p>
       <div class="section-head">
-        <h2>What do the two stages add?</h2>
+        <h2>Enzyme–substrate representations</h2>
         <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=12">Figure 5c <svg><use href="#external"/></svg></a>
       </div>
-      <p class="lead">With both stages, turnover R² rises from <strong>0.572 to 0.638</strong> on the standard test split. The full model also beats either stage alone at every sequence identity cutoff.</p>
+      <p class="lead">The two groups separate more clearly with both stages. Turnover R² rises from <strong>0.572 to 0.638</strong> on the standard split.</p>
       <div id="pca-grid"></div>
       <div class="pca-key"><span>Lower</span><i></i><span>Higher</span> <b>Catalytic efficiency (<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>)</b></div>
-      <p class="note">Each dot represents an enzyme–substrate pair projected onto two principal components. The study divides pairs at the median catalytic efficiency. The two groups separate more clearly in the full model. Scores above the plots report turnover R² on the standard split.</p>
       <div class="ablation-foot">
-        <span>The two stages account for <strong>0.16%</strong> of the model’s parameters. At 40% sequence identity, R² rises from <strong>0.237 to 0.342</strong> over the baseline.</span>
-        <a class="inspect" href="#benchmarks" data-chart="6,0,4">See the 40% split <svg><use href="#arrow"/></svg></a>
+        <span>Each dot is one pair in a PCA projection. Scores above the plots show turnover R².</span>
+        <a class="inspect" href="#benchmarks" data-chart="6,0,4">Compare stages <svg><use href="#arrow"/></svg></a>
       </div>
-      <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=33">Ablation and parameter counts · Tables S12–S13 <svg><use href="#external"/></svg></a>
     </div>
   </section>
   <dialog id="viewer" aria-labelledby="plate-title">
@@ -277,9 +293,9 @@
     <img alt="">
   </dialog>
   <section id="benchmarks" class="wrap block">
-    <p class="eyebrow">05 <span>/</span> Benchmark explorer</p>
+    <p class="eyebrow">Benchmarks</p>
     <div class="section-head">
-      <h2>Explore the benchmarks</h2>
+      <h2>Compare models</h2>
       <a class="link" id="source" href="https://arxiv.org/pdf/2506.17963#page=29">Table S1<svg class="small"><use href="#external"/></svg></a>
     </div>
     <div class="categories" aria-label="Task" role="group"></div>
@@ -307,7 +323,7 @@
   </section>
   <section id="paper" class="band">
     <div class="wrap block">
-      <p class="eyebrow">06 <span>/</span> Publication</p>
+      <p class="eyebrow">Publication</p>
       <h2>Paper &amp; authors</h2>
       <div class="publication">
         <div>
@@ -335,7 +351,7 @@
 </main>
 <footer class="wrap">
   <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">OmniESI</a>
-  <p>The illustration shows adenylate kinase with the inhibitor Ap5A (<a href="https://www.rcsb.org/structure/1AKE">PDB 1AKE</a>).<br>All reported results are from <a href="https://arxiv.org/abs/2506.17963">Nie, Zhang et al., 2025</a>.</p>
+  <p><a href="https://www.rcsb.org/structure/1AKE">Adenylate kinase · Ap5A · PDB 1AKE</a><br><a href="https://arxiv.org/abs/2506.17963">Nie, Zhang et al., 2025</a></p>
   <a class="link" href="#top">Back to top <span>↑</span></a>
 </footer>
 </body>

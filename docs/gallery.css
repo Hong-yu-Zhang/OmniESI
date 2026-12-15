@@ -1,0 +1,71 @@
+/* The paper panels and the two film studies share the same viewport. */
+#attention{--mint:#70efbf;padding-top:clamp(35px,4vw,64px);padding-bottom:clamp(58px,5.5vw,88px);border-block:1px solid var(--hair)}
+#film{padding-top:clamp(58px,5.5vw,88px)}
+#attention .section-head{margin-bottom:32px}
+.legend-mint{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--body)}
+.legend-mint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #51e2b320,0 0 19px #51e2b35e}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,34px)}
+.stage{position:relative;isolation:isolate;border-radius:18px;border:1px solid #a9bbee33;background:radial-gradient(#171e39,#0b0e1b);overflow:hidden}
+.stage video{display:block;width:100%;height:auto;aspect-ratio:1.6}
+.stage button,#screen button{display:grid;place-items:center;background:#0c1024ab;border:1px solid #ffffff40;color:#d7def5;width:38px;height:38px;border-radius:100%}
+.stage button{position:absolute;bottom:14px;right:14px}
+.stage .expand{top:14px;bottom:auto}
+.stage svg{width:17px;height:17px}
+.stage button:hover,#screen button:hover{color:white;border-color:#fff9;background:#262e4a}
+.reels figcaption{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:9px 14px;padding:22px 1px 0}
+.reels figcaption p{grid-column:1/-1;font-size:clamp(16px,1.27vw,19px);color:var(--body);line-height:1.55;max-width:49ch;letter-spacing:-.006em}
+.reels h3{font-size:clamp(24px,2.1vw,33px);letter-spacing:-.026em;line-height:1.25}
+.original,.reel-credit,.reel-credit a{display:flex;gap:9px;align-items:center}
+.original{flex:none;color:var(--iris);font-size:15px;white-space:nowrap}
+.original svg{width:15px;height:15px}
+.reel-credit{justify-content:space-between;gap:14px;margin-top:33px;flex-wrap:wrap;color:var(--quiet);font-size:14px}
+#watch-cases{font-weight:500;color:var(--ice);font-size:15px}
+#watch-cases span{font:13px var(--mono);opacity:.83}
+#watch-cases:hover{color:white}
+#screen{padding:0;overflow:hidden;width:min(94vw,122vh,1450px);max-width:96vw;max-height:96vh;background:#0b0e1b;border:1px solid var(--hair);border-radius:15px;color:var(--bright)}
+#screen::backdrop{background:#02040bef;backdrop-filter:blur(8px)}
+#screen>div{padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#screen h3{font-size:clamp(17px,2vw,23px);letter-spacing:-.02em}
+#screen video{width:100%;display:block;aspect-ratio:1.6;max-height:calc(96vh - 70px)}
+#screen button{font-size:25px;line-height:1;flex:none}
+body:has(dialog[open]){overflow:hidden}
+#scores{color:var(--bright)}
+#scores>summary{gap:11px;color:var(--ice);font-size:17px;padding-top:26px}
+#scores>summary:hover{color:white}
+#scores[open]>summary{margin-bottom:35px}
+#scores[open]>summary::before{content:"−"}
+#results .headlines strong{font-weight:490}
+#results .headlines a:hover strong{color:var(--ice)}
+#results .headlines span:first-child{line-height:1.5}
+#results .headlines a{color:var(--bright)}
+#method .steps{margin-top:40px}
+#ablation h2{font-size:clamp(39px,3.85vw,61px)}
+#ablation .ablation-foot{padding:20px 0 0;margin:30px 0 0;color:var(--quiet);font-size:15px}
+.structure video{mask-image:radial-gradient(ellipse closest-side at center,#000 80%,transparent 100%)}
+@media(max-width:900px){
+  .legend-mint{font-size:14px}
+  .reels h3{font-size:23px}
+  .reels figcaption{gap:7px 10px}
+  .original{font-size:14px;gap:5px}
+}
+@media(max-width:760px){
+  .reels{grid-template-columns:1fr;gap:36px}
+  .stage{border-radius:13px}
+  .stage button{right:9px;bottom:9px;width:34px;height:34px}
+  .stage .expand{top:9px}
+  .legend-mint{margin-left:4px}
+  .reels figcaption{padding-top:15px}
+  .reels h3{font-size:clamp(21px,5.7vw,28px)}
+  .reels figcaption p{max-width:none}
+  .reel-credit{margin-top:24px}
+  #attention .section-head{margin-bottom:23px}
+  #attention{padding-top:34px}
+  #scores>summary{font-size:16px}
+  #method .steps{margin-top:26px}
+  #ablation h2{font-size:clamp(28px,7.9vw,44px)}
+  #screen>div{padding:9px 13px}
+}
+@media(max-width:370px){
+  .reels h3{font-size:20px}
+  .original{font-size:13px}
+}

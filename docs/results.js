@@ -75,7 +75,7 @@
     $('#key-note').textContent = (measure === 0
       ? 'Cells show R² for OmniESI minus R² for CatPred.'
       : 'Cells show the reduction in MAE from CatPred to OmniESI.') +
-      ' The 100% column is the full split. Stricter cutoffs give nested subsets. Select a cell to compare scores.';
+      ' Select a cell for both scores.';
     switches.forEach((b, i) => b.setAttribute('aria-pressed', i === measure));
     selectCell();
   }
@@ -140,14 +140,14 @@
   });
 
   const viewer = $('#viewer');
-  for (const link of $$('.plate')) {
-    link.insertAdjacentHTML('beforeend','<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>');
+  for (const link of $$('[data-panel]')) {
+    if (link.classList.contains('plate')) link.insertAdjacentHTML('beforeend','<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>');
     link.addEventListener('click', event => {
       if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       $('#plate-title').textContent = link.dataset.panel;
       $('#viewer img').src = link.href;
-      $('#viewer img').alt = link.querySelector('img').alt;
+      $('#viewer img').alt = link.dataset.alt || link.querySelector('img').alt;
       viewer.showModal();
     });
   }

@@ -15,17 +15,16 @@
 .findings .section-head{margin-bottom:36px}
 .findings article{scroll-margin-top:28px}
 .findings h3{font-size:var(--cap);font-weight:490;letter-spacing:-.03em;line-height:1.14;text-wrap:balance}
-.findings p:not(.study-label,.eyebrow,.lead,.fineprint,.note),.ablation-foot{font-size:clamp(17px,1.31vw,20px);line-height:1.6;color:var(--body);letter-spacing:-.012em;margin:19px 0}
+.findings p:not(.eyebrow,.lead,.fineprint,.note),.ablation-foot{font-size:clamp(17px,1.31vw,20px);line-height:1.6;color:var(--body);letter-spacing:-.012em;margin:19px 0}
 .findings strong{color:var(--bright);font-weight:550}
 .findings .lead{max-width:86ch}
-.study-label{font:12px var(--mono);margin-bottom:22px;color:var(--ice);letter-spacing:.12em;text-transform:uppercase}
 .findings sub{font-size:.72em}
 .result-head,.table-foot,.matrix-top,.ablation-foot,.source-link,.inspect{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .source-link,.inspect{width:fit-content;flex:none;font-size:14px;color:var(--iris);gap:7px;line-height:1.5}
 .source-link svg{height:14px;width:14px}
 .inspect{color:var(--ice)}
 .source-link:hover,.inspect:hover{color:var(--bright)}
-.result-split,.twins,.paper-panels{border-top:1px solid var(--hair);padding-top:var(--margin);margin-top:var(--margin)}
+.result-split,.twins{border-top:1px solid var(--hair);padding-top:var(--margin);margin-top:var(--margin)}
 #kinetics{padding-top:18px;margin-top:0;border:none}
 .result-split{display:grid;align-items:center;grid-template-columns: .82fr 1.18fr;gap:6%}
 .matrix,.effect-plot{border:1px solid #afb8f138;border-radius:20px;background:linear-gradient(135deg,#1b2140a1,#121529a3);padding:clamp(24px,2.5vw,38px);min-width:0}
@@ -59,13 +58,12 @@
 .readout strong{margin-right:auto}
 .readout .inspect{font-size:14px}
 .fineprint{font-size:13px;color:var(--quiet);margin-top:16px}
-.twins,.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
 .twins article{display:flex;flex-direction:column}
 @media(min-width:1061px){
   .twins{row-gap:0}
-  .twins article{display:grid;grid-row:span 5;grid-template-rows:subgrid}
+  .twins article{display:grid;grid-row:span 4;grid-template-rows:subgrid}
 }
-.twins article+article .study-label{color:var(--gold)}
 .rank{margin:14px 0 20px}
 .rank table{font-variant-numeric:tabular-nums;line-height:1.45;text-align:right}
 .rank thead th{font-size:14px;font-weight:400;padding-block:0 13px}
@@ -90,13 +88,8 @@
 .secondary-scores a:hover strong{color:var(--ice)}
 .table-foot{flex-wrap:wrap;margin-top:auto;font-size:14px;color:var(--quiet)}
 .findings .twins+.note{margin-top:32px}
-.paper-panels>p{max-width:85ch}
-.case-grid{gap:24px;margin-top:34px}
-.case-grid figcaption{margin:19px 0 0;color:var(--body);line-height:1.55;font-size:16px}
-.case-grid figcaption strong{display:block;font-weight:500;font-size:22px;margin-bottom:5px;letter-spacing:-.025em}
 .plate{display:flex;position:relative;align-items:center;justify-content:center;background:white;overflow:hidden;border-radius:13px}
 .plate img{width:100%;height:100%;object-fit:contain;display:block}
-.case-grid .plate{padding:3.6%;aspect-ratio:2.12}
 .plate span{display:grid;place-content:center;width:30px;height:30px;border-radius:50%;position:absolute;top:10px;right:10px;color:#111428;background:#eef0faf5;transition:background .2s}
 .plate:hover span{background:#c7bdff}
 .dumbbell-key{justify-content:flex-end;font-size:15px;margin:0 0 21px}
@@ -159,7 +152,6 @@
   .nav nav a{font-size:14px}
 }
 @media(max-width:760px){
-  .case-grid{grid-template-columns:1fr;gap:35px}
   .result-head,.ablation-foot{align-items:start;flex-direction:column}
   .headlines a{gap:4px}
   .headlines span:first-child{font-size:14px}

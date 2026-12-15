@@ -55,7 +55,7 @@ observer.observe(diagram);
 function updateMotion() {
   const canRun = running && !document.hidden;
   if (canRun && visible.has(field)) {
-    if (!molecule.hasAttribute('src')) molecule.src = 'media/orbit.mp4';
+    if (!molecule.hasAttribute('src')) molecule.src = 'media/orbit.mp4?v=3';
     molecule.play().catch(() => {});
   } else molecule.pause();
   const label = running ? 'Pause animation' : 'Play animation';
@@ -278,10 +278,10 @@ function updateChart(){
   const diff=values[0][1]-score;
   const magnitude=Math.abs(diff).toFixed(3);
   const ref=task===6?'the baseline without either stage':other;
-  $('.finding').textContent='Compared with '+ref+', OmniESI has a '+magnitude+(diff>0?' higher ':' lower ')+key+' on this split.';
-  let note='Sequence identity is measured against the closest training sequence. The 100% cutoff includes the full test split. Lower cutoffs retain only less similar enzymes.';
-  if(task===3||task===4) note='Overall includes test enzymes with at most 80% sequence identity to any training enzyme. Choose an interval to see how performance varies with similarity.';
-  if(task===5) note='This comparison uses the single-point test set. See the supplementary tables for the other mutational effect benchmarks.';
+  $('.finding').textContent='OmniESI · '+key+' is '+magnitude+(diff>0?' higher':' lower')+' than '+ref+'.';
+  let note='Sequence identity refers to the closest training enzyme. The 100% cutoff includes the full test set.';
+  if(task===3||task===4) note='Test enzymes share at most 80% sequence identity with any training enzyme.';
+  if(task===5) note='The single-point test set contains equal numbers of examples from each class.';
   if(task===6) note+=' BCFM and CCFM are the first and second conditioning stages.';
   $('#qualifier').textContent=note;
 }

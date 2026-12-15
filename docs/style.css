@@ -294,7 +294,7 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
   .nav .repo .small{display:none}
   .nav .brand{font-size:20px;gap:6px}
 }
-@font-face{font-family:"Noto Caption";src:url(fonts/noto-sans-sc-cues.woff2) format("woff2");font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto Caption";src:url(fonts/noto-sans-sc-cues.woff2?v=3) format("woff2");font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 #demo::cue{font-family:"DM Sans","Noto Caption","PingFang SC","Microsoft YaHei",sans-serif;background-color:rgba(5,8,18,.87);color:white}
 .captions{display:flex;align-items:center;float:right;color:var(--quiet);font-size:15px;gap:14px;margin-top:14px}
 .captions select{font-family:"DM Sans","Noto Caption",sans-serif;font-size:14px;width:108px;padding:6px 12px;margin:0}
