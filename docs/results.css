@@ -233,7 +233,7 @@
 #benchmarks .finding{padding-top:17px;font-size:16px}
 .comparison .rail i{background:var(--gold)}
 .comparison b{color:var(--gold)}
-#film .playlist button{padding:clamp(8px,.79vw,14px) 8%;gap:14px}
+#film .playlist button{padding:clamp(7px,.64vw,11px) 8%;gap:14px}
 #film .playlist h3{margin:0 8% 13px}
 #method .wrap.block{padding-bottom:clamp(50px,5vw,76px)}
 #ablation{border-top:0}
@@ -243,9 +243,8 @@
  .hero-copy{padding-block:38px}
  .structure{width:47%;right:-1%}
  .structure figcaption{bottom:8%}
- .dek{font-size:clamp(21px,1.82vw,28px)}
  h1{margin-block:16px 17px;font-size:clamp(88px,8.8vw,138px)}
- .actions{margin:29px 0 20px}
+ .actions{margin:26px 0 0}
 }
 @media(min-width:761px) and (max-width:1150px){
  #film .playlist button{padding:14px 9px;gap:10px}
@@ -260,7 +259,6 @@
  .headlines{padding-block:17px;gap:18px 0}
  .score-bars{gap:3px;margin:3px 0}
  .score-bars i{height:4px}
- .dek{font-size:clamp(17px,4vw,20px)}
  .actions{margin:18px 0 12px}
  #benchmarks .section-head{margin-bottom:20px}
  #benchmarks .plots{margin-block:20px}

@@ -4,9 +4,16 @@
 
 Official repository for [*OmniESI: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning*](https://arxiv.org/abs/2506.17963).
 
+Zhiwei Nie<sup>†</sup>, Hongyu Zhang<sup>†</sup>, Hao Jiang, Yutian Liu<br>
+Xiansong Huang, Fan Xu, Jie Fu, Zhixiang Ren<br>
+Yonghong Tian<sup>&#42;</sup>, Wen-Bin Zhang<sup>&#42;</sup>, Jie Chen<sup>&#42;</sup>
+
+Peking University · Pengcheng Laboratory · Shanghai AI Laboratory<br>
+<sup>†</sup> Equal contribution &nbsp; <sup>&#42;</sup> Corresponding authors &nbsp; · &nbsp; [Full affiliations](https://hong-yu-zhang.github.io/OmniESI/#paper)
+
 [![Four tasks, seven benchmarks. OmniESI achieves 0.638 turnover R², 94.6% pairing accuracy, 0.827 active site F1 and 0.898 single-point AUROC.](docs/media/benchmarks.svg)](https://hong-yu-zhang.github.io/OmniESI/#results)
 
-[Compare models across test splits](https://hong-yu-zhang.github.io/OmniESI/#benchmarks) · [3D cases](https://hong-yu-zhang.github.io/OmniESI/#attention) · [Download the film in 1080p](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4?v=4)
+[Compare models across test splits](https://hong-yu-zhang.github.io/OmniESI/#benchmarks) · [3D cases](https://hong-yu-zhang.github.io/OmniESI/#attention) · [Download the film in 1080p](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4?v=5)
 
 <details>
 <summary>Test sets and baseline scores</summary>
