@@ -17,8 +17,10 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dm-sans-latin.woff2">
   <link rel="preload" as="image" href="media/complex.webp">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="results.css">
   <script defer src="data.js"></script>
   <script defer src="main.js"></script>
+  <script defer src="results.js"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +39,7 @@
     <a href="#top" class="brand"><img src="mark.svg" alt="" width="38" height="38">OmniESI</a>
     <nav id="menu" aria-label="Main">
       <a href="#top" aria-current="location">Overview</a><a href="#film">Video</a>
-      <a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
+      <a href="#method">Method</a><a href="#results">Results</a><a href="#benchmarks">Explorer</a><a href="#paper">Paper</a>
     </nav>
     <a class="repo" href="https://github.com/Hong-yu-Zhang/OmniESI"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#external"/></svg></a>
     <button class="hamburger" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
@@ -65,25 +67,41 @@
         </figcaption>
       </figure>
     </div>
-    <dl class="wrap summary">
-      <div><dt>02</dt><dd>Conditioning stages</dd></div>
-      <div><dt>04</dt><dd>Prediction tasks</dd></div>
-      <div><dt>07</dt><dd>Benchmarks</dd></div>
-      <div><dt>0.16<span>%</span></dt><dd>Parameters in both stages</dd></div>
-    </dl>
+    <div class="wrap headlines" role="group" aria-label="Selected test results">
+      <a href="#kinetics">
+        <span>Turnover rate <svg><use href="#arrow"/></svg></span>
+        <strong>0.638 <small>R²</small></strong>
+        <span>CatPred <b>0.602</b> · Standard split</span>
+      </a>
+      <a href="#pairing">
+        <span>Substrate pairing <svg><use href="#arrow"/></svg></span>
+        <strong>94.6% <small>Accuracy</small></strong>
+        <span>ESP <b>91.5%</b> · Overall</span>
+      </a>
+      <a href="#sites">
+        <span>Active sites <svg><use href="#arrow"/></svg></span>
+        <strong>0.827 <small>F1</small></strong>
+        <span>EasIFA-ESM <b>0.792</b> · Overall</span>
+      </a>
+      <a href="#effects">
+        <span>Single-point effects <svg><use href="#arrow"/></svg></span>
+        <strong>0.898 <small>AUROC</small></strong>
+        <span>UniKP <b>0.679</b> · Balanced test</span>
+      </a>
+    </div>
   </section>
   <section id="film" class="wrap block">
     <p class="eyebrow">01 <span>/</span> Video</p>
     <div class="section-head">
       <h2>OmniESI in two minutes</h2>
-      <a class="link" href="media/OmniESI.mp4" download><svg><use href="#down"/></svg>Download MP4</a>
+      <a class="link" href="media/OmniESI.mp4?v=2" download><svg><use href="#down"/></svg>Download MP4</a>
     </div>
     <div class="cinema">
       <video id="demo" controls playsinline preload="none" poster="media/cover.jpg" width="1920" height="1080" aria-label="OmniESI research film">
-        <source src="media/OmniESI.mp4" type="video/mp4">
+        <source src="media/OmniESI.mp4?v=2" type="video/mp4">
         <track kind="captions" src="media/en.vtt" srclang="en" label="English">
         <track kind="subtitles" src="media/zh.vtt" srclang="zh" label="简体中文">
-        <a href="media/OmniESI.mp4">Open video</a>
+        <a href="media/OmniESI.mp4?v=2">Open video</a>
       </video>
       <div class="playlist">
         <h3 class="mono">Chapters</h3>
@@ -141,8 +159,125 @@
       </div>
     </div>
   </section>
-  <section id="results" class="wrap block">
-    <p class="eyebrow">03 <span>/</span> Results</p>
+  <section id="results" class="wrap block findings">
+    <p class="eyebrow">03 <span>/</span> Selected results</p>
+    <div class="section-head">
+      <h2>Four tasks, seven benchmarks</h2>
+      <a class="link" href="#benchmarks">Explore all metrics <svg class="turn"><use href="#arrow"/></svg></a>
+    </div>
+    <article id="kinetics" class="result-split">
+      <div>
+        <p class="study-label">01 &nbsp; / &nbsp; Enzyme kinetics</p>
+        <h3>How well do predictions transfer?</h3>
+        <p>On the standard split, OmniESI has higher R² than CatPred for all three parameters. The largest gap appears at the 60% sequence identity cutoff, where R² for the inhibition constant <i>K</i><sub>i</sub> rises from <strong>0.362 to 0.463</strong>.</p>
+        <p>For <i>K</i><sub>i</sub>, OmniESI has higher R² and lower mean absolute error at <strong>all five cutoffs</strong>. For turnover rate, CatPred leads at 40% identity.</p>
+        <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=29">CatPred-DB · Tables S1–S3 <svg><use href="#external"/></svg></a>
+      </div>
+      <div class="matrix">
+        <div class="matrix-top">
+          <div><span id="win-count"></span><span id="win-unit"></span></div>
+          <div class="switch" role="group" aria-label="Kinetic metric">
+            <button aria-pressed="true">R²</button><button aria-pressed="false">MAE</button>
+          </div>
+        </div>
+        <div class="heat-key"><span>OmniESI ahead</span><span>CatPred ahead</span></div>
+        <table id="heat">
+          <caption>Maximum sequence identity to training enzymes</caption>
+          <thead><tr><th scope="col">Target</th><th scope="col">100%</th><th scope="col">99%</th><th scope="col">80%</th><th scope="col">60%</th><th scope="col">40%</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="readout" aria-live="polite"></div>
+        <p class="fineprint" id="key-note"></p>
+      </div>
+    </article>
+    <div class="twins">
+      <article id="pairing">
+        <p class="study-label">02 &nbsp; / &nbsp; Substrate pairing</p>
+        <h3>Which pairs match?</h3>
+        <p>Across 13,336 test pairs, OmniESI reaches <strong>94.6% accuracy</strong>. It outperforms ESP in each of the three sequence identity intervals.</p>
+        <div class="rank" id="pair-table">
+          <div class="secondary-scores" role="group" aria-label="Other overall pairing metrics"></div>
+        </div>
+        <div class="table-foot">
+          <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=30">ESP-DB · Tables S4–S5 <svg><use href="#external"/></svg></a>
+          <a class="inspect" href="#benchmarks" data-chart="3,2,0">Compare metrics <svg><use href="#arrow"/></svg></a>
+        </div>
+      </article>
+      <article id="sites">
+        <p class="study-label">03 &nbsp; / &nbsp; Active sites</p>
+        <h3>Which residues matter?</h3>
+        <p>On 892 enzyme–reaction pairs, OmniESI achieves <strong>0.827 residue-level F1</strong>. It leads in four of five intervals. EasIFA-ESM leads at 40–50% identity.</p>
+        <div class="rank" id="site-table"></div>
+        <div class="table-foot">
+          <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=31">SwissProt · Tables S6–S8 <svg><use href="#external"/></svg></a>
+          <a class="inspect" href="#benchmarks" data-chart="4,0,0">All six models <svg><use href="#arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <p class="note">Both overall test sets cap sequence identity to the closest training enzyme at 80%. Pairing differences are in percentage points (pp). F1 differences are absolute.</p>
+    <article id="attention" class="paper-panels">
+      <div class="result-head">
+        <h3>What does the model attend to?</h3>
+        <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=8">Figure 3c–d <svg><use href="#external"/></svg></a>
+      </div>
+      <p>These two examples come from a separate zero-shot evaluation on MCSA E-RXN CSA. Darker green indicates greater attention to an atom. The maps show how the model weighs the input, without establishing a reaction mechanism.</p>
+      <div class="case-grid">
+        <figure>
+          <a class="plate" href="media/figures/attention-c.png" data-panel="Figure 3c · Carboxypeptidase G2">
+            <img src="media/figures/attention-c.png" width="1521" height="617" loading="lazy" alt="Carboxypeptidase G2 and the paper’s atom-level attention map with a localized cluster of green highlights.">
+          </a>
+          <figcaption><strong>Carboxypeptidase G2</strong>Attention clusters near the center of the substrate and extends to the water molecule above it.</figcaption>
+        </figure>
+        <figure>
+          <a class="plate" href="media/figures/attention-d.png" data-panel="Figure 3d · Aldoxime dehydratase">
+            <img src="media/figures/attention-d.png" width="1472" height="617" loading="lazy" alt="Aldoxime dehydratase and the paper’s second attention map, with highlights spread across both rings.">
+          </a>
+          <figcaption><strong>Aldoxime dehydratase</strong>Several groups around the two rings receive attention, with the darkest highlights near the outer edges.</figcaption>
+        </figure>
+      </div>
+    </article>
+    <article id="effects" class="result-split">
+      <div>
+        <p class="study-label">04 &nbsp; / &nbsp; Mutational effects</p>
+        <h3>Single-point effects</h3>
+        <p>On a balanced test set, OmniESI and UniKP classified whether a single change increased or decreased measured fitness. OmniESI improved AUROC from <strong>0.679 to 0.898</strong> and AUPRC from <strong>0.594 to 0.928</strong>.</p>
+        <p>The test set contains equal numbers from both classes, so accuracy here reflects that balance.</p>
+        <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=32">Single-point test set · Table S9 <svg><use href="#external"/></svg></a>
+      </div>
+      <div class="effect-plot" role="group" aria-label="Five single-point classification metrics compared with UniKP">
+        <div class="dumbbell-key"><span>UniKP</span><span>OmniESI</span></div>
+        <div id="effect-data"></div>
+        <div class="table-foot">
+          <span>Higher is better</span>
+          <a class="inspect" href="#benchmarks" data-chart="5,2,0">Inspect AUROC <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section id="ablation" class="band">
+    <div class="wrap block findings">
+      <p class="eyebrow">04 <span>/</span> Ablation study</p>
+      <div class="section-head">
+        <h2>What do the two stages add?</h2>
+        <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=12">Figure 5c <svg><use href="#external"/></svg></a>
+      </div>
+      <p class="lead">With both stages, turnover R² rises from <strong>0.572 to 0.638</strong> on the standard test split. The full model also beats either stage alone at every sequence identity cutoff.</p>
+      <div id="pca-grid"></div>
+      <div class="pca-key"><span>Lower</span><i></i><span>Higher</span> <b>Catalytic efficiency (<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>)</b></div>
+      <p class="note">Each dot represents an enzyme–substrate pair projected onto two principal components. The study divides pairs at the median catalytic efficiency. The two groups separate more clearly in the full model. Scores above the plots report turnover R² on the standard split.</p>
+      <div class="ablation-foot">
+        <span>The two stages account for <strong>0.16%</strong> of the model’s parameters. At 40% sequence identity, R² rises from <strong>0.237 to 0.342</strong> over the baseline.</span>
+        <a class="inspect" href="#benchmarks" data-chart="6,0,4">See the 40% split <svg><use href="#arrow"/></svg></a>
+      </div>
+      <a class="source-link" href="https://arxiv.org/pdf/2506.17963#page=33">Ablation and parameter counts · Tables S12–S13 <svg><use href="#external"/></svg></a>
+    </div>
+  </section>
+  <dialog id="viewer" aria-labelledby="plate-title">
+    <div><h3 id="plate-title"></h3><button aria-label="Close figure" autofocus>×</button></div>
+    <img alt="">
+  </dialog>
+  <section id="benchmarks" class="wrap block">
+    <p class="eyebrow">05 <span>/</span> Benchmark explorer</p>
     <div class="section-head">
       <h2>Explore the benchmarks</h2>
       <a class="link" id="source" href="https://arxiv.org/pdf/2506.17963#page=29">Table S1<svg class="small"><use href="#external"/></svg></a>
@@ -172,7 +307,7 @@
   </section>
   <section id="paper" class="band">
     <div class="wrap block">
-      <p class="eyebrow">04 <span>/</span> Publication</p>
+      <p class="eyebrow">06 <span>/</span> Publication</p>
       <h2>Paper &amp; authors</h2>
       <div class="publication">
         <div>

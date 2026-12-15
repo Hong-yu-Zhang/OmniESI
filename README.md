@@ -6,7 +6,18 @@
 
 Official repository for [*OmniESI: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning*](https://arxiv.org/abs/2506.17963).
 
-The [two-minute film](https://hong-yu-zhang.github.io/OmniESI/#film) introduces the two conditioning stages and compares results across test splits. The player includes English captions and Chinese subtitles. [Download the 1080p video](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4).
+The [two-minute film](https://hong-yu-zhang.github.io/OmniESI/#film) introduces the two conditioning stages and compares results across test splits. The player includes English captions and Chinese subtitles. [Download the 1080p video](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4?v=2).
+
+## Selected results
+
+| Task | Test set | Metric | OmniESI | Comparison |
+| --- | --- | --- | ---: | --- |
+| [Turnover number](https://hong-yu-zhang.github.io/OmniESI/#kinetics) | CatPred-DB, standard split | R² | **0.638** | CatPred 0.602 |
+| [Substrate pairing](https://hong-yu-zhang.github.io/OmniESI/#pairing) | ESP-DB, overall | Accuracy | **94.6%** | ESP 91.5% |
+| [Active sites](https://hong-yu-zhang.github.io/OmniESI/#sites) | SwissProt E-RXN ASA, overall | F1 | **0.827** | EasIFA-ESM 0.792 |
+| [Single-point effects](https://hong-yu-zhang.github.io/OmniESI/#effects) | Balanced test set | AUROC | **0.898** | UniKP 0.679 |
+
+See the [attention maps](https://hong-yu-zhang.github.io/OmniESI/#attention) and [ablation study](https://hong-yu-zhang.github.io/OmniESI/#ablation), or [compare models across test splits](https://hong-yu-zhang.github.io/OmniESI/#benchmarks). Results and figures come from the [OmniESI preprint](https://arxiv.org/abs/2506.17963v1).
 
 # News
 ⭐**Aug 26, 2025:** We have released the code, model weights and dataset for active site prediction! Check **OmniESI_site.zip** for more details.😊

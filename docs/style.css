@@ -72,12 +72,6 @@ sup{font-size:.68em;line-height:0}
 #motion{border:1px solid #ffffff4a;border-radius:50%;width:35px;height:35px;display:grid;place-items:center}
 #motion:hover{background:#ffffff20}
 #motion svg{width:15px;height:15px}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);padding:36px 0 38px;border-block:1px solid var(--hair);position:relative}
-.summary div{display:flex;align-items:center;gap:18px}
-.summary div+div{border-left:1px solid var(--hair);padding-left:clamp(25px,3.5vw,55px)}
-.summary dt{font-size:clamp(37px,3.65vw,57px);font-weight:450;letter-spacing:-.028em;line-height:1.04;font-variant-numeric:tabular-nums}
-.summary dt span{font-size:.7em;letter-spacing:-.05em}
-.summary dd{line-height:1.35;font-size:clamp(14px,1.13vw,17px);max-width:8em;color:var(--body);text-wrap:balance}
 .block{padding:clamp(82px,8vw,124px) 0}
 .band{background:#0d1020;border-block:1px solid #ffffff0d}
 .block>.eyebrow{margin-bottom:19px}
@@ -158,8 +152,6 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
   .wrap{width:89%}
   .hero-copy{width:51%}
   .dek{font-size:clamp(20px,2.2vw,25px)}
-  .summary div{gap:13px}
-  .summary div+div{padding-left:24px}
   .cinema{grid-template-columns:1fr}
   .playlist{display:grid;grid-template-columns:repeat(3,1fr);padding:10px}
   .playlist h3{display:none}
@@ -174,9 +166,6 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
   .actions{gap:10px;margin-top:30px}
   .btn{height:49px;padding-inline:16px;font-size:15px;gap:7px}
   h1{font-size:11vw}
-  .summary{padding:28px 0}
-  .summary div{flex-direction:column;align-items:start;gap:8px}
-  .summary dd{max-width:12em}
   .structure figcaption{bottom:1%}
   .options{flex-wrap:wrap}
   .options label{flex-basis:30%;min-width:220px}
@@ -221,10 +210,6 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
   .structure{position:relative;margin:-8px auto 0;width:min(104%,480px);right:auto;left:50%;transform:translateX(-50%)}
   .structure figcaption{bottom:6%;right:2%;gap:10px}
   .structure a{font-size:10px}
-  .summary{grid-template-columns:1fr 1fr;row-gap:26px}
-  .summary div:nth-child(3){border:0;padding-left:0}
-  .summary dt{font-size:36px}
-  .summary dd{font-size:13px}
   .section-head{align-items:start;flex-direction:column;gap:16px;margin-bottom:26px}
   .block{padding:66px 0}
   h2{font-size:clamp(36px,9vw,48px)}
@@ -262,7 +247,6 @@ footer p a{text-decoration:underline;text-underline-offset:3px}
   .btn{font-size:14px;padding-inline:12px;height:45px}
   .outline .small{display:none}
   .actions{gap:8px}
-  .summary div+div{padding-left:13px}
   .hero-copy{padding-top:42px}
 }
 @media(prefers-reduced-motion:reduce){
