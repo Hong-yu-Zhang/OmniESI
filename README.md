@@ -1,8 +1,12 @@
 # OmniESI
 
-<a href='https://arxiv.org/abs/2506.17963'><img src='https://img.shields.io/badge/ArXiv-2412.18597-red'></a> 
+[**Project page**](https://hong-yu-zhang.github.io/OmniESI/) · [**Watch the demo**](https://hong-yu-zhang.github.io/OmniESI/#film) · [**Explore results**](https://hong-yu-zhang.github.io/OmniESI/#results) · [**arXiv 2506.17963**](https://arxiv.org/abs/2506.17963)
 
-The official code repository of "OmniESI: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning"
+[![OmniESI — Watch the two-minute research film](docs/media/cover.jpg)](https://hong-yu-zhang.github.io/OmniESI/#film)
+
+Official repository for [*OmniESI: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning*](https://arxiv.org/abs/2506.17963).
+
+The [two-minute film](https://hong-yu-zhang.github.io/OmniESI/#film) introduces the two conditioning stages and compares results across test splits. The player includes English captions and Chinese subtitles. [Download the 1080p video](https://hong-yu-zhang.github.io/OmniESI/media/OmniESI.mp4).
 
 # News
 ⭐**Aug 26, 2025:** We have released the code, model weights and dataset for active site prediction! Check **OmniESI_site.zip** for more details.😊

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="l" x1="1" x2=".1" y1=".1" y2=".75"><stop stop-color="#87edff"/><stop offset="1" stop-color="#ac91ff"/></linearGradient>
+  </defs>
+  <g stroke="url(#l)" stroke-width="2.8" transform="rotate(-42 24 24)">
+    <ellipse cx="24" cy="24" rx="21" ry="10"/>
+    <ellipse cx="24" cy="24" rx="21" ry="10" transform="rotate(62 24 24)"/>
+  </g>
+  <circle cx="24" cy="24" r="4.4" fill="#ffc173"/>
+</svg>

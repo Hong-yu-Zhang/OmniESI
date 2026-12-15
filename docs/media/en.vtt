@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.698
+What makes a molecule a substrate for one enzyme, but not for another?
+
+00:00:07.150 --> 00:00:11.795
+A model can learn a great deal about a protein and a molecule separately,
+
+00:00:11.795 --> 00:00:14.476
+and still miss what matters when they meet.
+
+00:00:15.650 --> 00:00:20.045
+OmniESI models that relationship in two stages.
+
+00:00:20.045 --> 00:00:24.336
+It starts with an enzyme sequence and a graph of the substrate.
+
+00:00:25.650 --> 00:00:30.700
+In the first stage, each partner changes how the model represents the other.
+
+00:00:30.700 --> 00:00:35.497
+The same enzyme can now look different depending on the substrate.
+
+00:00:36.650 --> 00:00:40.565
+In the second stage, the model brings both views together.
+
+00:00:40.565 --> 00:00:42.985
+This shared context helps it focus
+
+00:00:42.985 --> 00:00:47.311
+on the residues and atoms most relevant to catalysis.
+
+00:00:48.650 --> 00:00:50.835
+The two stages together account for
+
+00:00:50.835 --> 00:00:55.330
+just 0.16% of the model’s parameters.
+
+00:00:56.650 --> 00:01:00.885
+The team evaluated the same architecture on seven benchmarks,
+
+00:01:00.885 --> 00:01:04.555
+covering enzyme kinetics, substrate pairing,
+
+00:01:04.555 --> 00:01:07.967
+active sites, and the effects of mutations.
+
+00:01:09.150 --> 00:01:12.530
+Take turnover rate. On the standard test split,
+
+00:01:12.530 --> 00:01:15.415
+the two stages together raised R²
+
+00:01:15.415 --> 00:01:20.464
+from 0.572 to 0.638.
+
+00:01:21.650 --> 00:01:25.975
+What happens when test enzymes are less similar to those in training?
+
+00:01:25.975 --> 00:01:29.710
+At the strictest cutoff, the two stages still helped,
+
+00:01:29.710 --> 00:01:31.833
+though CatPred scored higher.
+
+00:01:33.150 --> 00:01:36.780
+For substrate pairing, the model correctly classified
+
+00:01:36.780 --> 00:01:39.370
+almost 95% of pairs,
+
+00:01:39.370 --> 00:01:43.142
+even with sequence identity capped at 80%.
+
+00:01:44.150 --> 00:01:45.670
+And for active sites,
+
+00:01:45.670 --> 00:01:49.660
+it reached an F1 score of 0.827,
+
+00:01:49.660 --> 00:01:51.594
+across the full test set.
+
+00:01:52.650 --> 00:01:55.305
+Explore the results, read the paper,
+
+00:01:55.305 --> 00:01:59.375
+and find the code on the OmniESI project page.

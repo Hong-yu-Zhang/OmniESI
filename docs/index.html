@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniESI — Enzyme–substrate interaction prediction</title>
+  <meta name="description" content="Explore how OmniESI models enzyme–substrate interactions in two stages. Watch the two-minute film and compare the published results across four tasks.">
+  <meta name="theme-color" content="#090b16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OmniESI — Enzyme–substrate interaction prediction">
+  <meta property="og:description" content="A unified framework for enzyme–substrate interaction prediction with progressive conditional deep learning.">
+  <meta property="og:image" content="https://hong-yu-zhang.github.io/OmniESI/media/cover.jpg">
+  <meta property="og:url" content="https://hong-yu-zhang.github.io/OmniESI/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://hong-yu-zhang.github.io/OmniESI/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dm-sans-latin.woff2">
+  <link rel="preload" as="image" href="media/complex.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8q0-2.2 2-1l12 7q2 1.2 0 2.4l-12 7q-2 1.2-2-1z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="document-icon" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9zm0 0v6h6M9 13h6m-6 4h6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.25.8-.56v-2.17c-3.26.7-3.95-1.37-3.95-1.37-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.04 1.79 2.74 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.6-.3-5.34-1.3-5.34-5.8 0-1.28.46-2.33 1.2-3.15-.12-.3-.52-1.5.12-3.11 0 0 .98-.32 3.22 1.2a11.5 11.5 0 0 1 5.86 0c2.23-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.75.83 1.2 1.88 1.2 3.17 0 4.5-2.75 5.48-5.36 5.77.43.36.8 1.08.8 2.18v3.2c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+</svg>
+<a href="#film" class="skip">Skip to film</a>
+<header class="bar">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="mark.svg" alt="" width="38" height="38">OmniESI</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#top" aria-current="location">Overview</a><a href="#film">Video</a>
+      <a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
+    </nav>
+    <a class="repo" href="https://github.com/Hong-yu-Zhang/OmniESI"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#external"/></svg></a>
+    <button class="hamburger" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <canvas aria-hidden="true" id="field"></canvas>
+    <div class="wrap intro">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i>Computational biology</p>
+        <h1 id="title">Omni<span>ESI</span></h1>
+        <p class="dek">A unified framework for enzyme–substrate interaction prediction with progressive conditional deep learning</p>
+        <div class="actions">
+          <a class="btn primary" href="#film" id="watch"><svg><use href="#play"/></svg>Watch demo</a>
+          <a class="btn outline" href="https://arxiv.org/abs/2506.17963"><svg><use href="#document-icon"/></svg>Read paper<svg class="small"><use href="#external"/></svg></a>
+        </div>
+        <a class="credit" href="#paper">Zhiwei Nie<sup>†</sup>, Hongyu Zhang<sup>†</sup> et al. <svg class="small"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="structure">
+        <video loop muted playsinline preload="none" poster="media/complex.webp" id="complex" aria-label="Illustrative structure of adenylate kinase in complex with the inhibitor Ap5A" width="1024" height="1024"></video>
+        <figcaption>
+          <a href="https://www.rcsb.org/structure/1AKE" title="Adenylate kinase with the inhibitor Ap5A, PDB 1AKE">PDB 1AKE <svg><use href="#external"/></svg></a>
+          <button id="motion" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
+        </figcaption>
+      </figure>
+    </div>
+    <dl class="wrap summary">
+      <div><dt>02</dt><dd>Conditioning stages</dd></div>
+      <div><dt>04</dt><dd>Prediction tasks</dd></div>
+      <div><dt>07</dt><dd>Benchmarks</dd></div>
+      <div><dt>0.16<span>%</span></dt><dd>Parameters in both stages</dd></div>
+    </dl>
+  </section>
+  <section id="film" class="wrap block">
+    <p class="eyebrow">01 <span>/</span> Video</p>
+    <div class="section-head">
+      <h2>OmniESI in two minutes</h2>
+      <a class="link" href="media/OmniESI.mp4" download><svg><use href="#down"/></svg>Download MP4</a>
+    </div>
+    <div class="cinema">
+      <video id="demo" controls playsinline preload="none" poster="media/cover.jpg" width="1920" height="1080" aria-label="OmniESI research film">
+        <source src="media/OmniESI.mp4" type="video/mp4">
+        <track kind="captions" src="media/en.vtt" srclang="en" label="English">
+        <track kind="subtitles" src="media/zh.vtt" srclang="zh" label="简体中文">
+        <a href="media/OmniESI.mp4">Open video</a>
+      </video>
+      <div class="playlist">
+        <h3 class="mono">Chapters</h3>
+        <button data-seek="0"><span>00:00</span>The question</button>
+        <button data-seek="15"><span>00:15</span>How it works</button>
+        <button data-seek="56"><span>00:56</span>Four tasks</button>
+        <button data-seek="68.5"><span>01:08</span>Turnover rate</button>
+        <button data-seek="81"><span>01:21</span>Generalization</button>
+        <button data-seek="92.5"><span>01:32</span>Pairing &amp; active sites</button>
+      </div>
+    </div>
+    <label class="captions">Captions
+      <select id="language"><option value="">Off</option><option value="en">English</option><option value="zh" lang="zh">中文</option></select>
+    </label>
+    <details class="transcript"><summary>Read transcript</summary><div id="words">
+<p>What makes a molecule a substrate for one enzyme, but not for another?</p>
+<p>A model can learn a great deal about a protein and a molecule separately, and still miss what matters when they meet.</p>
+<p>OmniESI models that relationship in two stages. It starts with an enzyme sequence and a graph of the substrate.</p>
+<p>In the first stage, each partner changes how the model represents the other. The same enzyme can now look different depending on the substrate.</p>
+<p>In the second stage, the model brings both views together. This shared context helps it focus on the residues and atoms most relevant to catalysis.</p>
+<p>The two stages together account for just 0.16% of the model’s parameters.</p>
+<p>The team evaluated the same architecture on seven benchmarks, covering enzyme kinetics, substrate pairing, active sites, and the effects of mutations.</p>
+<p>Take turnover rate. On the standard test split, the two stages together raised R² from 0.572 to 0.638.</p>
+<p>What happens when test enzymes are less similar to those in training? At the strictest cutoff, the two stages still helped, though CatPred scored higher.</p>
+<p>For substrate pairing, the model correctly classified almost ninety-five percent of pairs, even with sequence identity capped at eighty percent.</p>
+<p>And for active sites, it reached an F1 score of 0.827, across the full test set.</p>
+<p>Explore the results, read the paper, and find the code on the OmniESI project page.</p>
+</div></details>
+  </section>
+  <section id="method" class="band">
+    <div class="wrap block">
+      <p class="eyebrow">02 <span>/</span> Method</p>
+      <div class="section-head">
+        <h2>Learning from both partners</h2>
+        <a class="link" href="https://arxiv.org/pdf/2506.17963#page=5">Architecture figure<svg class="small"><use href="#external"/></svg></a>
+      </div>
+      <p class="lead">A protein and a molecule can each be familiar to a model. What changes when they meet? OmniESI starts with an enzyme sequence and a substrate graph, then refines how it represents each partner in two stages.</p>
+      <div class="steps">
+        <div class="diagram" aria-hidden="true">
+          <canvas id="mechanism"></canvas>
+          <div class="key mono"><span>Enzyme</span><span>Substrate</span></div>
+        </div>
+        <div class="explanation">
+          <button class="step" aria-pressed="true">
+            <small>Stage 01 &nbsp; / &nbsp; BCFM</small>
+            <strong>Model the pair</strong>
+            <span>Each partner guides how the model represents the other. The same enzyme can take on a different representation when the substrate changes.</span>
+          </button>
+          <button class="step" aria-pressed="false">
+            <small>Stage 02 &nbsp; / &nbsp; CCFM</small>
+            <strong>Focus on catalysis</strong>
+            <span>A joint representation of the pair guides the model toward the residues and atoms most relevant to catalysis.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="results" class="wrap block">
+    <p class="eyebrow">03 <span>/</span> Results</p>
+    <div class="section-head">
+      <h2>Explore the benchmarks</h2>
+      <a class="link" id="source" href="https://arxiv.org/pdf/2506.17963#page=29">Table S1<svg class="small"><use href="#external"/></svg></a>
+    </div>
+    <div class="categories" aria-label="Task" role="group"></div>
+    <div class="bench">
+      <div class="options">
+        <label id="target-wrap">Parameter<select id="target"><option value="0">Turnover number (kcat)</option><option value="1">Michaelis constant (Km)</option><option value="2">Inhibition constant (Ki)</option></select></label>
+        <label><span id="metric-name">Metric</span><select id="metric"></select></label>
+        <label id="split-wrap"><span id="split-label">Maximum sequence identity</span><select id="split"></select></label>
+      </div>
+      <div class="chart" aria-live="polite" aria-atomic="true">
+        <div class="chart-head"><h3 id="chart-title"></h3><span class="mono" id="dataset"></span></div>
+        <div class="plots">
+          <div class="bars"></div>
+          <div class="trend" hidden>
+            <div class="legend"></div>
+            <div class="curve"></div>
+            <div class="axis"></div>
+          </div>
+        </div>
+        <div class="finding"></div>
+      </div>
+    </div>
+    <p class="note" id="qualifier"></p>
+    <noscript>See <a href="https://arxiv.org/pdf/2506.17963#page=29">the supplementary tables</a> for all results.</noscript>
+  </section>
+  <section id="paper" class="band">
+    <div class="wrap block">
+      <p class="eyebrow">04 <span>/</span> Publication</p>
+      <h2>Paper &amp; authors</h2>
+      <div class="publication">
+        <div>
+          <h3>OmniESI: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning</h3>
+          <p class="authors">Zhiwei Nie<sup>1,2†</sup>, Hongyu Zhang<sup>1†</sup>, Hao Jiang<sup>1</sup>, Yutian Liu<sup>1</sup>, Xiansong Huang<sup>2</sup>, Fan Xu<sup>2</sup>, Jie Fu<sup>3</sup>, Zhixiang Ren<sup>2</sup>, Yonghong Tian<sup>1,2*</sup>, Wen-Bin Zhang<sup>1*</sup>, Jie Chen<sup>1,2*</sup></p>
+          <p class="note"><sup>1</sup> Peking University &nbsp; <sup>2</sup> Pengcheng Laboratory &nbsp; <sup>3</sup> Shanghai AI Laboratory<br>† Equal contribution &nbsp; * Corresponding author</p>
+        </div>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2506.17963">arXiv preprint <svg><use href="#external"/></svg></a>
+          <a href="https://arxiv.org/pdf/2506.17963">Full paper PDF <svg><use href="#external"/></svg></a>
+          <a href="https://github.com/Hong-yu-Zhang/OmniESI">GitHub repository <svg><use href="#external"/></svg></a>
+          <button id="copy-cite"><span>Copy BibTeX</span><svg><use href="#copy"/></svg></button>
+        </div>
+      </div>
+      <details class="citation"><summary>BibTeX</summary>
+<pre id="bib">@article{nie2025omniesi,
+  title   = {{OmniESI}: A unified framework for enzyme-substrate interaction prediction with progressive conditional deep learning},
+  author  = {Nie, Zhiwei and Zhang, Hongyu and Jiang, Hao and Liu, Yutian and Huang, Xiansong and Xu, Fan and Fu, Jie and Ren, Zhixiang and Tian, Yonghong and Zhang, Wen-Bin and Chen, Jie},
+  journal = {arXiv preprint arXiv:2506.17963},
+  year    = {2025},
+  doi     = {10.48550/arXiv.2506.17963}
+}</pre></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">OmniESI</a>
+  <p>The illustration shows adenylate kinase with the inhibitor Ap5A (<a href="https://www.rcsb.org/structure/1AKE">PDB 1AKE</a>).<br>All reported results are from <a href="https://arxiv.org/abs/2506.17963">Nie, Zhang et al., 2025</a>.</p>
+  <a class="link" href="#top">Back to top <span>↑</span></a>
+</footer>
+</body>
+</html>
